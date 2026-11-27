@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="id" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SMK Tanjung Priok 2 - Sistem Manajemen Kesiswaan [v1.0]</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#dfe2eb",
+            "on-tertiary-fixed": "#000766",
+            "on-surface-variant": "#454556",
+            "on-primary-fixed-variant": "#0a1fdd",
+            "on-secondary-fixed-variant": "#3b4377",
+            "tertiary-fixed-dim": "#bdc2ff",
+            "on-primary-fixed": "#000668",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c5c5d9",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#bbc3ff",
+            "on-background": "#181c22",
+            "inverse-primary": "#bdc2ff",
+            "on-surface": "#181c22",
+            "secondary": "#535b90",
+            "primary-fixed-dim": "#bdc2ff",
+            "outline": "#757688",
+            "inverse-on-surface": "#eef1fa",
+            "error": "#ba1a1a",
+            "surface": "#f8f9ff",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#4e5cdf",
+            "surface-container-high": "#e5e8f1",
+            "surface-variant": "#dfe2eb",
+            "surface-container": "#ebeef7",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#2333e7",
+            "surface-bright": "#f8f9ff",
+            "on-secondary-container": "#474f83",
+            "secondary-fixed-dim": "#bbc3ff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f0f3fc",
+            "on-secondary-fixed": "#0e1649",
+            "background": "#f8f9ff",
+            "on-tertiary-container": "#ecebff",
+            "tertiary": "#3341c6",
+            "surface-dim": "#d7dae3",
+            "tertiary-fixed": "#dfe0ff",
+            "inverse-surface": "#2c3137",
+            "secondary-fixed": "#dfe0ff",
+            "primary-container": "#4353ff",
+            "primary-fixed": "#e0e0ff",
+            "on-primary-container": "#eceaff",
+            "surface-tint": "#3444f2",
+            "on-tertiary-fixed-variant": "#2432ba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["22px", { "lineHeight": "30px", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low min-h-screen flex items-center justify-center p-4 select-none">
+<!-- Desktop App Window Shell (FlatLaf Swing Aesthetic matching Image 1 Frame) -->
+<div class="w-full max-w-6xl bg-surface-container-lowest rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-surface-container-highest transition-all duration-300">
+<!-- FlatLaf Desktop Title Bar -->
+<header class="h-10 bg-surface-container-high px-space-md flex items-center justify-between border-b border-surface-container-highest/60 select-none">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-md bg-on-tertiary-fixed flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[16px]">school</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface font-semibold tracking-tight">
+          SMK Tanjung Priok 2 - Sistem Manajemen Kesiswaan [v1.0]
+        </span>
+<span class="text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full font-medium ml-2">
+          FlatLaf Modern
+        </span>
+</div>
+<!-- Window Action Controls -->
+<div class="flex items-center space-x-2">
+<button class="w-7 h-5 rounded hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors" title="Minimize" type="button">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<button class="w-7 h-5 rounded hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors" title="Maximize" type="button">
+<span class="material-symbols-outlined text-[12px]">crop_square</span>
+</button>
+<button class="w-7 h-5 rounded hover:bg-error hover:text-on-error flex items-center justify-center text-on-surface-variant transition-colors" title="Close" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Container (Soft Periwinkle Canvas inside Window) -->
+<main class="bg-surface-container-low/70 p-6 md:p-10 flex items-center justify-center min-h-[640px]">
+<!-- Central Split Desktop Authentication Card (UC-01, AUT-01) -->
+<div class="w-full max-w-4xl bg-surface-container-lowest rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-surface-container-highest/40">
+<!-- Left Panel: Brand & School Atmosphere (Royal Indigo Deep Navy - Inspired by Side Rail) -->
+<div class="md:col-span-5 bg-on-tertiary-fixed p-8 flex flex-col justify-between relative overflow-hidden text-on-primary">
+<!-- Ambient Decorative Geometry -->
+<div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -left-12 w-64 h-64 rounded-full bg-primary/30 blur-3xl pointer-events-none"></div>
+<!-- Top Brand Identity -->
+<div class="relative z-10">
+<div class="inline-flex items-center gap-3 bg-surface-container-lowest/10 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-surface-container-lowest/15 mb-6">
+<div class="w-8 h-8 rounded-xl bg-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-on-primary text-[20px]">school</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-sm font-label-sm tracking-widest text-secondary-fixed uppercase">SMK Tanjung Priok 2</span>
+<span class="text-label-sm font-label-sm text-outline-variant">Jakarta Utara</span>
+</div>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-surface-container-lowest mb-2 leading-tight">
+              Sistem Informasi Manajemen Kesiswaan
+            </h1>
+<p class="text-body-md font-body-md text-outline-variant mb-6">
+              Platform terpadu digitalisasi administrasi peserta didik, kedisiplinan poin, layanan bimbingan, dan rekapitulasi presensi.
+            </p>
+<!-- Feature Badges Cluster -->
+<div class="space-y-2.5">
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-lowest/5 border border-surface-container-lowest/10 text-on-tertiary-container">
+<div class="w-7 h-7 rounded-lg bg-primary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-surface-container-lowest">calendar_today</span>
+</div>
+<span class="text-label-md font-label-md font-medium text-surface-container-lowest">Presensi Harian Terintegrasi</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-lowest/5 border border-surface-container-lowest/10 text-on-tertiary-container">
+<div class="w-7 h-7 rounded-lg bg-primary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-surface-container-lowest">gavel</span>
+</div>
+<span class="text-label-md font-label-md font-medium text-surface-container-lowest">Monitoring Poin Pelanggaran</span>
+</div>
+<div class="flex items-center gap-3 p-2.5 rounded-xl bg-surface-container-lowest/5 border border-surface-container-lowest/10 text-on-tertiary-container">
+<div class="w-7 h-7 rounded-lg bg-primary-container/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-surface-container-lowest">support_agent</span>
+</div>
+<span class="text-label-md font-label-md font-medium text-surface-container-lowest">Layanan Konseling Siswa (BK)</span>
+</div>
+
+</div>
+</div>
+<!-- Bottom Meta Info -->
+<div class="relative z-10 pt-6 mt-6 border-t border-surface-container-lowest/15 flex items-center justify-between text-outline-variant"><div class="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span><span class="text-label-sm font-label-sm text-surface-container-lowest">T.A. 2025/2026 Ganjil</span></div></div>
+</div>
+<!-- Right Panel: Interactive FlatLaf Login Form -->
+<div class="md:col-span-7 p-8 md:p-10 flex flex-col justify-center bg-surface-container-lowest">
+<div class="mb-6">
+<h2 class="text-headline-xl font-headline-xl text-on-surface">Selamat Datang</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">
+              Silahkah login menggunakan akun yang anda miliki</p>
+</div>
+<!-- Role Segmented Switch (FlatLaf Segmented Button) -->
+<div class="mb-6 p-1 bg-surface-container rounded-xl flex items-center">
+<button class="flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-primary-container text-on-primary shadow-sm font-semibold" id="roleStaffBtn" onclick="selectRole('staff')" type="button">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+              Staf / Guru / Admin
+            </button>
+<button class="flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface font-medium" id="roleStudentBtn" onclick="selectRole('student')" type="button">
+<span class="material-symbols-outlined text-[18px]">person</span>
+              Siswa (NIS)
+            </button>
+</div>
+<!-- Login Form Form Elements -->
+<form class="space-y-4" id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+<!-- Username / NIS Field -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5" for="usernameInput" id="usernameLabel">Username (Staf) atau NIP</label>
+<div class="relative rounded-xl bg-surface-container-low border border-surface-container-highest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" id="usernameIcon">account_circle</span>
+</div>
+<input class="w-full pl-11 pr-4 py-2.5 bg-transparent border-0 text-on-surface placeholder:text-outline text-body-md font-body-md focus:ring-0 rounded-xl" id="usernameInput" placeholder="Masukkan username atau NIP Anda" required="" type="text" value="wiebke.admin">
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="text-label-md font-label-md text-on-surface" for="passwordInput">
+                  Kata Sandi
+                </label>
+<span class="text-label-sm font-label-sm text-outline">Min. 8 Karakter</span>
+</div>
+<div class="relative rounded-xl bg-surface-container-low border border-surface-container-highest focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="w-full pl-11 pr-11 py-2.5 bg-transparent border-0 text-on-surface placeholder:text-outline text-body-md font-body-md focus:ring-0 rounded-xl" id="passwordInput" placeholder="Masukkan kata sandi akun" required="" type="password" value="SMKTP2#Secure2026">
+<button class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-outline hover:text-on-surface transition-colors" onclick="togglePasswordVisibility()" title="Lihat / Sembunyikan Kata Sandi" type="button">
+<span class="material-symbols-outlined text-[20px]" id="passwordEyeIcon">visibility</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-1.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                Akun baru wajib memperbarui kata sandi saat pertama kali berhasil login.
+              </p>
+</div>
+<!-- Session & Help Options -->
+
+<!-- Submit Action Button -->
+<div class="pt-2">
+<button class="w-full h-11 bg-primary-container hover:bg-tertiary active:scale-[0.99] text-on-primary rounded-xl font-label-lg text-label-lg transition-all duration-150 flex items-center justify-center gap-2 shadow-lg shadow-primary-container/25 cursor-pointer" type="submit">
+<span class="">Masuk ke Sistem</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Bottom Role Context Callout (Peran Akses) -->
+<div class="mt-6 p-3.5 rounded-xl bg-surface-container-low border border-surface-container-highest/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+<p class=""><strong class="font-semibold text-on-surface">Staf:</strong> Admin TU, Wali Kelas, Guru BK, dan Pengajar.</p>
+<p class=""><strong class="font-semibold text-on-surface">Siswa:</strong> Gunakan NIS resmi untuk mengakses rekap presensi, riwayat poin, dan layanan konseling.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Swing/FlatLaf Bottom App Status Footer -->
+<footer class="h-8 bg-surface-container-high px-space-md flex items-center justify-between border-t border-surface-container-highest/60 text-label-sm font-label-sm text-on-surface-variant select-none"><div class="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span class="font-medium text-on-surface">Status: Siap</span><span class="text-outline-variant">|</span><span class="">Database: Terhubung (SQLite)</span><span class="text-outline-variant">|</span><span class="">Driver: org.sqlite.JDBC</span></div><div class="flex items-center gap-3 shrink-0"><span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">schedule</span> 10/10/2026 08:30:15 WIB</span></div></footer>
+</div>
+<!-- Micro-Interactions Script for Authentic Java Swing Desktop Mockup -->
+<script>
+    let currentRole = 'staff';
+
+    function selectRole(role) {
+      currentRole = role;
+      const staffBtn = document.getElementById('roleStaffBtn');
+      const studentBtn = document.getElementById('roleStudentBtn');
+      const usernameLabel = document.getElementById('usernameLabel');
+      const usernameInput = document.getElementById('usernameInput');
+      const usernameIcon = document.getElementById('usernameIcon');
+
+      if (role === 'staff') {
+        staffBtn.className = "flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-primary-container text-on-primary shadow-sm font-semibold";
+        studentBtn.className = "flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface font-medium";
+        
+        usernameLabel.textContent = "Username (Staf) atau NIP";
+        usernameInput.placeholder = "Masukkan username atau NIP Anda";
+        usernameInput.value = "wiebke.admin";
+        usernameIcon.textContent = "account_circle";
+      } else {
+        studentBtn.className = "flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 bg-primary-container text-on-primary shadow-sm font-semibold";
+        staffBtn.className = "flex-1 py-2 px-3 rounded-lg text-label-md font-label-md transition-all flex items-center justify-center gap-2 text-on-surface-variant hover:text-on-surface font-medium";
+        
+        usernameLabel.textContent = "Nomor Induk Siswa (NIS)";
+        usernameInput.placeholder = "Contoh: 212210045";
+        usernameInput.value = "222310114";
+        usernameIcon.textContent = "badge";
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('passwordInput');
+      const eyeIcon = document.getElementById('passwordEyeIcon');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.textContent = 'visibility_off';
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.textContent = 'visibility';
+      }
+    }
+
+    function showHelpModal() {
+      alert("Hubungi Staf Tata Usaha (TU) SMK Tanjung Priok 2 di Gedung Administrasi Lt. 1 atau via WhatsApp Admin Kesiswaan (+62 812-9988-7766) untuk reset kredensial.");
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('usernameInput').value;
+      alert("Autentikasi Berhasil!\nSelamat datang di Aplikasi Manajemen Kesiswaan SMK Tanjung Priok 2.\nPengguna: " + username + " (" + (currentRole === 'staff' ? 'Staf Guru/Admin' : 'Siswa') + ")");
+    }
+  </script>
+
+
+
+
+</body></html>

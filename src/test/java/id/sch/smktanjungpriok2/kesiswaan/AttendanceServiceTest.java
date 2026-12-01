@@ -26,6 +26,7 @@ public class AttendanceServiceTest {
     private static ClassRoomDao classRoomDao;
     private static StudentDao studentDao;
     private static AcademicYear activeYear;
+    private static User testGuruPiket;
 
     @BeforeAll
     public static void setup() {
@@ -36,6 +37,14 @@ public class AttendanceServiceTest {
         studentDao = new StudentDao();
         activeYear = masterDataService.getActiveAcademicYear();
         assertNotNull(activeYear, "Tahun ajaran aktif harus tersedia.");
+
+        id.sch.smktanjungpriok2.kesiswaan.dao.UserDao userDao = new id.sch.smktanjungpriok2.kesiswaan.dao.UserDao();
+        testGuruPiket = userDao.findByUsername("piket_test").orElseGet(() -> {
+            User u = new User(0, "piket_test", "Guru Piket Uji", "hash", Role.GURU_PIKET, false, true);
+            int id = userDao.createUser(u);
+            u.setId(id);
+            return u;
+        });
     }
 
     @Test
@@ -55,7 +64,7 @@ public class AttendanceServiceTest {
         Student s3 = createTestStudent("NIS3_" + ts, "Siswa Uji Tiga", classId);
 
         LocalDate today = LocalDate.now();
-        User guruPiket = new User(21, "piket1", "Guru Piket", "hash", Role.GURU_PIKET, false, true);
+        User guruPiket = testGuruPiket;
 
         // 3. Muat lembar: harus otomatis memuat 3 siswa dengan default BELUM_INPUT
         List<Attendance> sheet = attendanceService.getSheet(classId, today);
@@ -125,7 +134,7 @@ public class AttendanceServiceTest {
 
         Student s1 = createTestStudent("NISAUDIT_" + System.currentTimeMillis(), "Siswa Koreksi", classId);
         LocalDate today = LocalDate.now();
-        User guruPiket = new User(21, "piket1", "Guru Piket", "hash", Role.GURU_PIKET, false, true);
+        User guruPiket = testGuruPiket;
 
         // Simpan awal: ALPA
         List<Attendance> sheet = attendanceService.getSheet(classId, today);

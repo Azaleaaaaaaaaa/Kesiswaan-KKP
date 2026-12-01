@@ -175,8 +175,8 @@ public class FeedbackAndReportTest {
         ExcelReportGenerator.exportAttendanceRecap(f2, "Semua Kelas", "Oktober 2026", att);
         assertTrue(f2.exists() && f2.length() > 0);
 
-        List<Violation> violations = reportService.getViolationReport(null, null, null, null);
-        List<StudentDisciplineSummary> discSummaries = reportService.getDisciplineSummaryReport(null, null);
+        List<Violation> violations = reportService.getViolationReport(adminUser, null, null, null, null);
+        List<StudentDisciplineSummary> discSummaries = reportService.getDisciplineSummaryReport(adminUser, null, null);
         File f3 = new File(dir, "laporan_disiplin.xlsx");
         ExcelReportGenerator.exportViolationReport(f3, "Semua Kelas", violations, discSummaries);
         assertTrue(f3.exists() && f3.length() > 0);
@@ -207,8 +207,8 @@ public class FeedbackAndReportTest {
         PdfReportGenerator.exportAttendanceRecapPdf(p2, "Semua Kelas", "Oktober 2026", att);
         assertTrue(p2.exists() && p2.length() > 0);
 
-        List<Violation> violations = reportService.getViolationReport(null, null, null, null);
-        List<StudentDisciplineSummary> discSummaries = reportService.getDisciplineSummaryReport(null, null);
+        List<Violation> violations = reportService.getViolationReport(adminUser, null, null, null, null);
+        List<StudentDisciplineSummary> discSummaries = reportService.getDisciplineSummaryReport(adminUser, null, null);
         File p3 = new File(dir, "laporan_disiplin.pdf");
         PdfReportGenerator.exportViolationReportPdf(p3, "Semua Kelas", violations, discSummaries);
         assertTrue(p3.exists() && p3.length() > 0);
@@ -250,6 +250,7 @@ public class FeedbackAndReportTest {
         studentDao.create(s, 1);
 
         UserService userService = new UserService();
+        id.sch.smktanjungpriok2.kesiswaan.config.AppSession.setSession(adminUser);
         User createdUser = null;
         try {
             // Akun login dengan username = NISN (berbeda dengan NIS)

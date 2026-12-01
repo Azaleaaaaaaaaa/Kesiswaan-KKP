@@ -154,7 +154,7 @@ public class ReportService {
      */
     public Integer authorizeDisciplineAccess(User user, Integer requestedClassId) {
         if (user == null) {
-            return requestedClassId;
+            throw new SecurityException("Akses ditolak: Pengguna tidak terautentikasi.");
         }
         Role role = user.getRole();
         if (role == Role.ADMIN || role == Role.GURU_BK || role == Role.KEPALA_SEKOLAH) {

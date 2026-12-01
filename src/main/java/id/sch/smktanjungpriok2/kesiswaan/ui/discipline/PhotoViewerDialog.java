@@ -59,8 +59,8 @@ public class PhotoViewerDialog extends JDialog {
         boolean loaded = false;
         if (photoPath != null && !photoPath.trim().isEmpty()) {
             try {
-                File file = new File(photoPath);
-                if (file.exists() && file.isFile()) {
+                File file = id.sch.smktanjungpriok2.kesiswaan.config.DatabaseConfig.resolveStoredFile(photoPath);
+                if (file != null && file.exists() && file.isFile()) {
                     BufferedImage originalImage = ImageIO.read(file);
                     if (originalImage != null) {
                         int maxW = 750;

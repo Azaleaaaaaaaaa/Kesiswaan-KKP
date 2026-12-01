@@ -1,11 +1,13 @@
 package id.sch.smktanjungpriok2.kesiswaan;
 
+import id.sch.smktanjungpriok2.kesiswaan.config.AppSession;
 import id.sch.smktanjungpriok2.kesiswaan.config.DatabaseConfig;
 import id.sch.smktanjungpriok2.kesiswaan.model.Role;
 import id.sch.smktanjungpriok2.kesiswaan.model.User;
 import id.sch.smktanjungpriok2.kesiswaan.service.AuthService;
 import id.sch.smktanjungpriok2.kesiswaan.service.UserService;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -14,9 +16,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UserServiceTest {
 
+    private User adminSessionUser;
+
     @BeforeAll
     public static void setup() {
         DatabaseConfig.ensureDatabaseInitialized();
+    }
+
+    @BeforeEach
+    public void setAdminSession() {
+        adminSessionUser = new User(1, "admin", "Administrator TU", "", Role.ADMIN, false, true);
+        AppSession.setSession(adminSessionUser);
     }
 
     @Test
@@ -47,7 +57,8 @@ public class UserServiceTest {
         assertFalse(searchResults.isEmpty());
         assertEquals(created.getId(), searchResults.get(0).getId());
 
-        // 4. Reset Password
+        // 4. Reset Password (kembalikan sesi Admin setelah uji login siswa)
+        AppSession.setSession(adminSessionUser);
         String newPass = "newsecret456";
         assertTrue(userService.resetPassword(created.getId(), newPass));
 
@@ -55,11 +66,13 @@ public class UserServiceTest {
         User loginWithNew = authService.login(testLoginId, newPass);
         assertNotNull(loginWithNew);
 
-        // 6. Toggle Status
+        // 6. Toggle Status (kembalikan sesi Admin)
+        AppSession.setSession(adminSessionUser);
         assertTrue(userService.toggleStatus(created.getId(), true));
         assertThrows(Exception.class, () -> authService.login(testLoginId, newPass));
 
         // 7. Cleanup / Delete
+        AppSession.setSession(adminSessionUser);
         assertTrue(userService.deleteUser(created.getId(), 999999));
     }
 
@@ -99,5 +112,23 @@ public class UserServiceTest {
 
         // Cleanup
         userService.deleteUser(testUser.getId(), 999999);
+    }
+
+    @Test
+    public void testNonAdminOrUnauthenticatedUserRejected() {
+        UserService userService = new UserService();
+
+        // 1. Tanpa sesi login -> wajib ditolak (fail-closed)
+        AppSession.clearSession();
+        assertThrows(SecurityException.class, () ->
+                userService.createUser("unauth_user", "Unauth", "password123", Role.SISWA, false, true));
+
+        // 2. Sesi non-admin (GURU) -> wajib ditolak
+        User nonAdmin = new User(99, "guru_biasa", "Guru Biasa", "", Role.GURU, false, true);
+        AppSession.setSession(nonAdmin);
+        assertThrows(SecurityException.class, () ->
+                userService.resetPassword(1, "password123"));
+        assertThrows(SecurityException.class, () ->
+                userService.deleteUser(2, nonAdmin.getId()));
     }
 }

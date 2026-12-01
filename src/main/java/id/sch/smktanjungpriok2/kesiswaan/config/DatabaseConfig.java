@@ -43,15 +43,63 @@ public class DatabaseConfig {
     }
 
     /**
-     * Mengembalikan berkas fisik basis data SQLite (selalu berada di subfolder database/ di samping JAR/proyek).
+     * Mengembalikan berkas fisik basis data SQLite.
+     * Jika system property {@code kesiswaan.db.path} disetel (mis. saat unit test),
+     * path tersebut digunakan agar database lokal/produksi tidak tercemar.
+     * Jika tidak, berkas berada di subfolder database/ di samping JAR/proyek.
      */
     public static File getDatabaseFile() {
+        String customPath = System.getProperty("kesiswaan.db.path");
+        if (customPath != null && !customPath.isBlank()) {
+            File customFile = new File(customPath.trim());
+            File parent = customFile.getParentFile();
+            if (parent != null && !parent.exists()) {
+                parent.mkdirs();
+            }
+            return customFile;
+        }
         File appDir = getApplicationDirectory();
         File dbDir = new File(appDir, "database");
         if (!dbDir.exists()) {
             dbDir.mkdirs();
         }
         return new File(dbDir, "kesiswaan.db");
+    }
+
+    /**
+     * Mengembalikan direktori unggahan (mis. uploads/violations) yang terikat
+     * ke direktori aplikasi/JAR agar portabel saat dijalankan di PC lain.
+     */
+    public static File getUploadsDirectory(String subFolder) {
+        File uploadsRoot = new File(getApplicationDirectory(), "uploads");
+        File targetDir = (subFolder != null && !subFolder.isBlank())
+                ? new File(uploadsRoot, subFolder.trim())
+                : uploadsRoot;
+        if (!targetDir.exists()) {
+            targetDir.mkdirs();
+        }
+        return targetDir;
+    }
+
+    /**
+     * Menyelesaikan path berkas lampiran yang tersimpan di database terhadap
+     * direktori aplikasi/JAR, dengan fallback ke path mentah agar kompatibel
+     * dengan berkas lama.
+     */
+    public static File resolveStoredFile(String storedPath) {
+        if (storedPath == null || storedPath.isBlank()) {
+            return null;
+        }
+        String normalized = storedPath.trim();
+        File direct = new File(normalized);
+        if (direct.isAbsolute()) {
+            return direct;
+        }
+        File appRelative = new File(getApplicationDirectory(), normalized);
+        if (appRelative.exists()) {
+            return appRelative;
+        }
+        return direct;
     }
 
     /**
@@ -102,8 +150,11 @@ public class DatabaseConfig {
                     executeSqlScript(conn, "/database/schema.sql");
                     LOGGER.info("Skema berhasil dimuat. Menjalankan seeder.sql...");
                     executeSqlScript(conn, "/database/seeder.sql");
-                    LOGGER.info("Inisialisasi basis data SQLite selesai.");
-                } else {
+                    LOGGER.info("Inisialisasi awal skema & seeder SQLite selesai.");
+                }
+
+                // Jalankan migrasi idempoten & data awal tambahan (termasuk pada database baru di PC lain)
+                {
                     // Migrasi otomatis: pastikan kolom full_name tersedia di tabel users
                     boolean hasFullName = false;
                     try (Statement stmt = conn.createStatement();
@@ -320,10 +371,12 @@ public class DatabaseConfig {
     }
 
     private static boolean isTableExists(Connection conn, String tableName) {
-        String sql = "SELECT name FROM sqlite_master WHERE type='table' AND name='" + tableName + "'";
-        try (Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
-            return rs.next();
+        String sql = "SELECT name FROM sqlite_master WHERE type='table' AND name = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, tableName);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
         } catch (SQLException e) {
             return false;
         }

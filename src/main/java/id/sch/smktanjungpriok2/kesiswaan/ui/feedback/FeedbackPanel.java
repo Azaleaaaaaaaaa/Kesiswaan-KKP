@@ -26,8 +26,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Panel Kotak Aspirasi & Layanan Masukan Sekolah untuk seluruh peran Pendidik dan Tenaga Kependidikan.
- * Menerapkan Opsi A: Dual-Tab terpisah untuk Wali Kelas, Guru BK, Admin, dan Kepala Sekolah,
+ * Panel Kotak Aspirasi & Layanan Masukan Sekolah untuk seluruh peran Pendidik
+ * dan Tenaga Kependidikan.
+ * Menerapkan Opsi A: Dual-Tab terpisah untuk Wali Kelas, Guru BK, Admin, dan
+ * Kepala Sekolah,
  * serta tampilan personal single-table untuk Guru Pengajar dan Guru Piket.
  */
 public class FeedbackPanel extends JPanel {
@@ -67,7 +69,8 @@ public class FeedbackPanel extends JPanel {
     public FeedbackPanel(User currentUser) {
         this.currentUser = currentUser;
         this.feedbackService = new FeedbackService();
-        this.isTeacherOnlyRole = currentUser != null && (currentUser.getRole() == Role.GURU || currentUser.getRole() == Role.GURU_PIKET);
+        this.isTeacherOnlyRole = currentUser != null
+                && (currentUser.getRole() == Role.GURU || currentUser.getRole() == Role.GURU_PIKET);
 
         setLayout(new BorderLayout(0, 14));
         setOpaque(false);
@@ -139,7 +142,8 @@ public class FeedbackPanel extends JPanel {
             }
 
             String tab2Title;
-            if (currentUser != null && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
+            if (currentUser != null
+                    && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
                 tab2Title = "Aspirasi Guru & Staf";
             } else {
                 tab2Title = "Aspirasi Saya ke Sekolah";
@@ -186,14 +190,16 @@ public class FeedbackPanel extends JPanel {
         cbCategoryStudent.setFont(UiTheme.font(Font.PLAIN, 12f));
         cbCategoryStudent.setPreferredSize(new Dimension(200, 36));
         cbCategoryStudent.addActionListener(e -> {
-            if (!suppressEvents) loadStudentTableData();
+            if (!suppressEvents)
+                loadStudentTableData();
         });
 
         cbStatusStudent = new JComboBox<>(new String[] { "SEMUA STATUS", "BARU", "DIBACA", "DIPROSES", "SELESAI" });
         cbStatusStudent.setFont(UiTheme.font(Font.PLAIN, 12f));
         cbStatusStudent.setPreferredSize(new Dimension(135, 36));
         cbStatusStudent.addActionListener(e -> {
-            if (!suppressEvents) loadStudentTableData();
+            if (!suppressEvents)
+                loadStudentTableData();
         });
 
         chkDateFilterStudent = new JCheckBox("Tgl:");
@@ -233,7 +239,8 @@ public class FeedbackPanel extends JPanel {
         filterRow.add(btnFilter);
         filterRow.add(btnRefresh);
 
-        if (currentUser != null && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
+        if (currentUser != null
+                && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
             chkShowHiddenStudent = new JCheckBox("Tampilkan Moderasi");
             chkShowHiddenStudent.setFont(UiTheme.font(Font.PLAIN, 11.5f));
             chkShowHiddenStudent.setOpaque(false);
@@ -246,7 +253,8 @@ public class FeedbackPanel extends JPanel {
         actionRow.setOpaque(false);
 
         String replyText = (currentUser != null && currentUser.getRole() == Role.KEPALA_SEKOLAH)
-                ? "Buka & Baca Aspirasi" : "Buka & Tanggapi Aspirasi";
+                ? "Buka & Baca Aspirasi"
+                : "Buka & Tanggapi Aspirasi";
         JButton btnReply = new JButton(replyText);
         btnReply.setFont(UiTheme.font(Font.BOLD, 12.5f));
         btnReply.setForeground(Color.WHITE);
@@ -254,7 +262,8 @@ public class FeedbackPanel extends JPanel {
         btnReply.setIcon(UiTheme.icon("support_agent", 16, Color.WHITE));
         btnReply.setIconTextGap(8);
         btnReply.setPreferredSize(new Dimension(215, 36));
-        btnReply.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #4353FF; hoverBackground: #2333E7");
+        btnReply.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 10; background: #4353FF; hoverBackground: #2333E7");
         btnReply.addActionListener(e -> openSelectedStudentDetail());
         actionRow.add(btnReply);
 
@@ -266,7 +275,8 @@ public class FeedbackPanel extends JPanel {
             btnMarkDone.setIcon(UiTheme.icon("check_circle", 16, Color.WHITE));
             btnMarkDone.setIconTextGap(6);
             btnMarkDone.setPreferredSize(new Dimension(145, 36));
-            btnMarkDone.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #10B981; hoverBackground: #059669");
+            btnMarkDone.putClientProperty(FlatClientProperties.STYLE,
+                    "arc: 10; background: #10B981; hoverBackground: #059669");
             btnMarkDone.addActionListener(e -> markSelectedStudentAsDone());
             actionRow.add(btnMarkDone);
         }
@@ -299,7 +309,8 @@ public class FeedbackPanel extends JPanel {
             actionRow.add(btnManageCat);
         }
 
-        if (currentUser != null && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
+        if (currentUser != null
+                && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH)) {
             JButton btnExportPdf = new JButton("Cetak PDF");
             btnExportPdf.setFont(UiTheme.font(Font.BOLD, 12f));
             btnExportPdf.setIcon(UiTheme.icon("picture_as_pdf", 15, UiTheme.PRIMARY));
@@ -322,7 +333,8 @@ public class FeedbackPanel extends JPanel {
         mainCard.add(toolbarContainer, BorderLayout.NORTH);
 
         // Tabel Aspirasi Siswa
-        String[] cols = { "No", "Waktu Kirim", "NIS", "Nama Siswa", "Kelas", "Kategori", "Subjek Aspirasi", "Status", "Balasan" };
+        String[] cols = { "No", "Waktu Kirim", "NIS", "Nama Siswa", "Kelas", "Kategori", "Subjek Aspirasi", "Status",
+                "Balasan" };
         tableModelStudent = new DefaultTableModel(cols, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -392,14 +404,16 @@ public class FeedbackPanel extends JPanel {
         cbCategoryTeacher.setFont(UiTheme.font(Font.PLAIN, 12f));
         cbCategoryTeacher.setPreferredSize(new Dimension(200, 36));
         cbCategoryTeacher.addActionListener(e -> {
-            if (!suppressEvents) loadTeacherTableData();
+            if (!suppressEvents)
+                loadTeacherTableData();
         });
 
         cbStatusTeacher = new JComboBox<>(new String[] { "SEMUA STATUS", "BARU", "DIBACA", "DIPROSES", "SELESAI" });
         cbStatusTeacher.setFont(UiTheme.font(Font.PLAIN, 12f));
         cbStatusTeacher.setPreferredSize(new Dimension(135, 36));
         cbStatusTeacher.addActionListener(e -> {
-            if (!suppressEvents) loadTeacherTableData();
+            if (!suppressEvents)
+                loadTeacherTableData();
         });
 
         chkDateFilterTeacher = new JCheckBox("Tgl:");
@@ -451,11 +465,13 @@ public class FeedbackPanel extends JPanel {
         btnCreateTeacherFb.setIcon(UiTheme.icon("add", 16, Color.WHITE));
         btnCreateTeacherFb.setIconTextGap(8);
         btnCreateTeacherFb.setPreferredSize(new Dimension(190, 36));
-        btnCreateTeacherFb.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #4353FF; hoverBackground: #2333E7");
+        btnCreateTeacherFb.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 10; background: #4353FF; hoverBackground: #2333E7");
         btnCreateTeacherFb.addActionListener(e -> openTeacherSubmissionDialog());
         actionRow.add(btnCreateTeacherFb);
 
-        boolean isAdminOrKepsek = currentUser != null && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH);
+        boolean isAdminOrKepsek = currentUser != null
+                && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH);
         String detailText;
         if (currentUser != null && currentUser.getRole() == Role.ADMIN) {
             detailText = "Buka & Tanggapi Usulan";
@@ -480,7 +496,8 @@ public class FeedbackPanel extends JPanel {
             btnMarkDone.setIcon(UiTheme.icon("check_circle", 16, Color.WHITE));
             btnMarkDone.setIconTextGap(6);
             btnMarkDone.setPreferredSize(new Dimension(145, 36));
-            btnMarkDone.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #10B981; hoverBackground: #059669");
+            btnMarkDone.putClientProperty(FlatClientProperties.STYLE,
+                    "arc: 10; background: #10B981; hoverBackground: #059669");
             btnMarkDone.addActionListener(e -> markSelectedTeacherAsDone());
             actionRow.add(btnMarkDone);
         }
@@ -507,12 +524,15 @@ public class FeedbackPanel extends JPanel {
         toolbarContainer.add(actionRow);
         mainCard.add(toolbarContainer, BorderLayout.NORTH);
 
-        // Kolom tabel guru disesuaikan: Admin & Kepsek melihat NIP & Nama Pengirim, Guru melihat usulan pribadi
+        // Kolom tabel guru disesuaikan: Admin & Kepsek melihat NIP & Nama Pengirim,
+        // Guru melihat usulan pribadi
         String[] cols;
         if (isAdminOrKepsek) {
-            cols = new String[] { "No", "Waktu Kirim", "NIP Pengirim", "Nama Guru / Staf", "Peran", "Kategori", "Subjek Usulan", "Status", "Balasan" };
+            cols = new String[] { "No", "Waktu Kirim", "NIP Pengirim", "Nama Guru / Staf", "Peran", "Kategori",
+                    "Subjek Usulan", "Status", "Balasan" };
         } else {
-            cols = new String[] { "No", "Waktu Kirim", "Kategori Usulan", "Subjek Usulan Guru", "Status Penanganan", "Balasan Sekolah" };
+            cols = new String[] { "No", "Waktu Kirim", "Kategori Usulan", "Subjek Usulan Guru", "Status Penanganan",
+                    "Balasan Sekolah" };
         }
 
         tableModelTeacher = new DefaultTableModel(cols, 0) {
@@ -525,8 +545,10 @@ public class FeedbackPanel extends JPanel {
             public Class<?> getColumnClass(int columnIndex) {
                 int statusCol = isAdminOrKepsek ? 7 : 4;
                 int respCol = isAdminOrKepsek ? 8 : 5;
-                if (columnIndex == 0 || columnIndex == respCol) return Integer.class;
-                if (columnIndex == statusCol) return FeedbackStatus.class;
+                if (columnIndex == 0 || columnIndex == respCol)
+                    return Integer.class;
+                if (columnIndex == statusCol)
+                    return FeedbackStatus.class;
                 return String.class;
             }
         };
@@ -615,7 +637,8 @@ public class FeedbackPanel extends JPanel {
     }
 
     private void loadStudentTableData() {
-        if (currentUser == null || currentUser.getRole() == Role.SISWA || tableModelStudent == null) return;
+        if (currentUser == null || currentUser.getRole() == Role.SISWA || tableModelStudent == null)
+            return;
 
         CategoryFilterItem catItem = (CategoryFilterItem) cbCategoryStudent.getSelectedItem();
         Integer categoryId = catItem != null ? catItem.id : null;
@@ -650,7 +673,8 @@ public class FeedbackPanel extends JPanel {
     }
 
     private void loadTeacherTableData() {
-        if (currentUser == null || currentUser.getRole() == Role.SISWA || tableModelTeacher == null) return;
+        if (currentUser == null || currentUser.getRole() == Role.SISWA || tableModelTeacher == null)
+            return;
 
         CategoryFilterItem catItem = (CategoryFilterItem) cbCategoryTeacher.getSelectedItem();
         Integer categoryId = catItem != null ? catItem.id : null;
@@ -667,7 +691,8 @@ public class FeedbackPanel extends JPanel {
 
         tableModelTeacher.setRowCount(0);
         int no = 1;
-        boolean isAdminOrKepsek = currentUser != null && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH);
+        boolean isAdminOrKepsek = currentUser != null
+                && (currentUser.getRole() == Role.ADMIN || currentUser.getRole() == Role.KEPALA_SEKOLAH);
 
         for (Feedback f : teacherRows) {
             String subjectText = f.isHidden() ? "[DISEMBUNYIKAN] " + f.getSubject() : f.getSubject();
@@ -675,7 +700,8 @@ public class FeedbackPanel extends JPanel {
                 String roleDisp = f.getSenderRole() != null ? f.getSenderRole() : "GURU";
                 try {
                     roleDisp = Role.fromString(f.getSenderRole()).getDisplayName();
-                } catch (Exception ignored) {}
+                } catch (Exception ignored) {
+                }
                 tableModelTeacher.addRow(new Object[] {
                         no++,
                         f.getCreatedAt(),
@@ -701,7 +727,8 @@ public class FeedbackPanel extends JPanel {
     }
 
     private Feedback getSelectedStudentFeedback() {
-        if (tableStudent == null) return null;
+        if (tableStudent == null)
+            return null;
         int viewRow = tableStudent.getSelectedRow();
         if (viewRow < 0) {
             JOptionPane.showMessageDialog(this, "Pilih salah satu baris aspirasi siswa terlebih dahulu.",
@@ -716,7 +743,8 @@ public class FeedbackPanel extends JPanel {
     }
 
     private Feedback getSelectedTeacherFeedback() {
-        if (tableTeacher == null) return null;
+        if (tableTeacher == null)
+            return null;
         int viewRow = tableTeacher.getSelectedRow();
         if (viewRow < 0) {
             JOptionPane.showMessageDialog(this, "Pilih salah satu baris aspirasi guru terlebih dahulu.",
@@ -732,7 +760,8 @@ public class FeedbackPanel extends JPanel {
 
     private void openSelectedStudentDetail() {
         Feedback selected = getSelectedStudentFeedback();
-        if (selected == null) return;
+        if (selected == null)
+            return;
 
         Window owner = SwingUtilities.getWindowAncestor(this);
         FeedbackDetailDialog dialog = new FeedbackDetailDialog(owner, selected.getId(), currentUser);
@@ -745,7 +774,8 @@ public class FeedbackPanel extends JPanel {
 
     private void openSelectedTeacherDetail() {
         Feedback selected = getSelectedTeacherFeedback();
-        if (selected == null) return;
+        if (selected == null)
+            return;
 
         Window owner = SwingUtilities.getWindowAncestor(this);
         FeedbackDetailDialog dialog = new FeedbackDetailDialog(owner, selected.getId(), currentUser);
@@ -778,7 +808,8 @@ public class FeedbackPanel extends JPanel {
 
     private void markSelectedStudentAsDone() {
         Feedback selected = getSelectedStudentFeedback();
-        if (selected == null) return;
+        if (selected == null)
+            return;
         try {
             feedbackService.updateStatus(selected.getId(), FeedbackStatus.SELESAI, currentUser);
             loadStudentTableData();
@@ -792,7 +823,8 @@ public class FeedbackPanel extends JPanel {
 
     private void markSelectedTeacherAsDone() {
         Feedback selected = getSelectedTeacherFeedback();
-        if (selected == null) return;
+        if (selected == null)
+            return;
         try {
             feedbackService.updateStatus(selected.getId(), FeedbackStatus.SELESAI, currentUser);
             loadTeacherTableData();
@@ -806,12 +838,14 @@ public class FeedbackPanel extends JPanel {
 
     private void toggleModerateStudentSelected() {
         Feedback selected = getSelectedStudentFeedback();
-        if (selected == null) return;
+        if (selected == null)
+            return;
 
         boolean targetHidden = !selected.isHidden();
         String actionLabel = targetHidden ? "menyembunyikan" : "menampilkan kembali";
         int confirm = JOptionPane.showConfirmDialog(this,
-                "Apakah Anda yakin ingin " + actionLabel + " aspirasi dengan subjek:\n\"" + selected.getSubject() + "\"?",
+                "Apakah Anda yakin ingin " + actionLabel + " aspirasi dengan subjek:\n\"" + selected.getSubject()
+                        + "\"?",
                 "Konfirmasi Moderasi Admin", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirm == JOptionPane.YES_OPTION) {
             try {
@@ -824,118 +858,88 @@ public class FeedbackPanel extends JPanel {
     }
 
     private void exportStudentFeedbackReport(boolean pdf) {
-        if (currentUser == null || (currentUser.getRole() != Role.ADMIN && currentUser.getRole() != Role.KEPALA_SEKOLAH)) {
-            JOptionPane.showMessageDialog(this, "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan.",
+        if (currentUser == null
+                || (currentUser.getRole() != Role.ADMIN && currentUser.getRole() != Role.KEPALA_SEKOLAH)) {
+            JOptionPane.showMessageDialog(this,
+                    "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan.",
                     "Akses Ditolak", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        JFileChooser chooser = new JFileChooser();
-        String ext = pdf ? "pdf" : "xlsx";
-        chooser.setDialogTitle(pdf ? "Simpan Laporan Aspirasi Siswa (PDF)" : "Simpan Laporan Aspirasi Siswa (Excel)");
-        chooser.setSelectedFile(new File("Laporan_Aspirasi_Siswa_" + LocalDate.now() + "." + ext));
-        chooser.setFileFilter(new FileNameExtensionFilter(pdf ? "Dokumen PDF (*.pdf)" : "Microsoft Excel (*.xlsx)", ext));
+        try {
+            CategoryFilterItem catItem = (cbCategoryStudent != null) ? (CategoryFilterItem) cbCategoryStudent.getSelectedItem() : null;
+            Integer catId = (catItem != null) ? catItem.id : null;
+            String status = (cbStatusStudent != null) ? (String) cbStatusStudent.getSelectedItem() : null;
+            if ("SEMUA STATUS".equalsIgnoreCase(status)) status = null;
 
-        if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File out = chooser.getSelectedFile();
-            if (!out.getName().toLowerCase().endsWith("." + ext)) {
-                out = new File(out.getParentFile(), out.getName() + "." + ext);
+            String keyword = (tfSearchStudent != null) ? tfSearchStudent.getText() : null;
+            if (keyword != null && keyword.trim().isEmpty()) keyword = null;
+
+            String startDate = null;
+            String endDate = null;
+            if (chkDateFilterStudent != null && chkDateFilterStudent.isSelected()) {
+                if (dpStartDateStudent != null && dpStartDateStudent.getDate() != null) startDate = dpStartDateStudent.getDate().toString() + " 00:00:00";
+                if (dpEndDateStudent != null && dpEndDateStudent.getDate() != null) endDate = dpEndDateStudent.getDate().toString() + " 23:59:59";
             }
 
-            try {
-                CategoryFilterItem catItem = (cbCategoryStudent != null) ? (CategoryFilterItem) cbCategoryStudent.getSelectedItem() : null;
-                Integer catId = (catItem != null) ? catItem.id : null;
-                String status = (cbStatusStudent != null) ? (String) cbStatusStudent.getSelectedItem() : null;
-                if ("SEMUA STATUS".equalsIgnoreCase(status)) status = null;
+            List<Feedback> data = feedbackService.getFeedbackReportData("SISWA", catId, status, keyword, startDate, endDate, currentUser);
+            String summary = "Kategori: " + (catItem != null ? catItem.label : "Semua")
+                    + "  |  Status: " + (status != null ? status : "Semua")
+                    + "  |  Total: " + data.size() + " Aspirasi Siswa";
 
-                String keyword = (tfSearchStudent != null) ? tfSearchStudent.getText() : null;
-                if (keyword != null && keyword.trim().isEmpty()) keyword = null;
-
-                String startDate = null;
-                String endDate = null;
-                if (chkDateFilterStudent != null && chkDateFilterStudent.isSelected()) {
-                    if (dpStartDateStudent != null && dpStartDateStudent.getDate() != null) startDate = dpStartDateStudent.getDate().toString() + " 00:00:00";
-                    if (dpEndDateStudent != null && dpEndDateStudent.getDate() != null) endDate = dpEndDateStudent.getDate().toString() + " 23:59:59";
-                }
-
-                List<Feedback> data = feedbackService.getFeedbackReportData("SISWA", catId, status, keyword, startDate, endDate, currentUser);
-                String summary = "Kategori: " + (catItem != null ? catItem.label : "Semua")
-                        + "  |  Status: " + (status != null ? status : "Semua")
-                        + "  |  Total: " + data.size() + " Aspirasi Siswa";
-
-                if (pdf) {
-                    PdfReportGenerator.exportFeedbackReportPdf(out, summary, data);
-                } else {
-                    ExcelReportGenerator.exportFeedbackReport(out, summary, data);
-                }
-
-                int res = JOptionPane.showConfirmDialog(this,
-                        "Laporan berhasil dibuat:\n" + out.getAbsolutePath() + "\n\nBuka berkas sekarang?",
-                        "Ekspor Berhasil", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
-                if (res == JOptionPane.YES_OPTION && Desktop.isDesktopSupported()) {
-                    try { Desktop.getDesktop().open(out); } catch (Exception ignored) {}
-                }
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
+            id.sch.smktanjungpriok2.kesiswaan.ui.report.PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Rekapitulasi Aspirasi Siswa",
+                    "Laporan_Aspirasi_Siswa_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportFeedbackReportPdf(out, summary, data),
+                    out -> ExcelReportGenerator.exportFeedbackReport(out, summary, data),
+                    pdf
+            );
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void exportTeacherFeedbackReport(boolean pdf) {
-        if (currentUser == null || (currentUser.getRole() != Role.ADMIN && currentUser.getRole() != Role.KEPALA_SEKOLAH)) {
-            JOptionPane.showMessageDialog(this, "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan.",
+        if (currentUser == null
+                || (currentUser.getRole() != Role.ADMIN && currentUser.getRole() != Role.KEPALA_SEKOLAH)) {
+            JOptionPane.showMessageDialog(this,
+                    "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan.",
                     "Akses Ditolak", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        JFileChooser chooser = new JFileChooser();
-        String ext = pdf ? "pdf" : "xlsx";
-        chooser.setDialogTitle(pdf ? "Simpan Laporan Aspirasi Guru (PDF)" : "Simpan Laporan Aspirasi Guru (Excel)");
-        chooser.setSelectedFile(new File("Laporan_Aspirasi_Guru_" + LocalDate.now() + "." + ext));
-        chooser.setFileFilter(new FileNameExtensionFilter(pdf ? "Dokumen PDF (*.pdf)" : "Microsoft Excel (*.xlsx)", ext));
+        try {
+            CategoryFilterItem catItem = (cbCategoryTeacher != null) ? (CategoryFilterItem) cbCategoryTeacher.getSelectedItem() : null;
+            Integer catId = (catItem != null) ? catItem.id : null;
+            String status = (cbStatusTeacher != null) ? (String) cbStatusTeacher.getSelectedItem() : null;
+            if ("SEMUA STATUS".equalsIgnoreCase(status)) status = null;
 
-        if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File out = chooser.getSelectedFile();
-            if (!out.getName().toLowerCase().endsWith("." + ext)) {
-                out = new File(out.getParentFile(), out.getName() + "." + ext);
+            String keyword = (tfSearchTeacher != null) ? tfSearchTeacher.getText() : null;
+            if (keyword != null && keyword.trim().isEmpty()) keyword = null;
+
+            String startDate = null;
+            String endDate = null;
+            if (chkDateFilterTeacher != null && chkDateFilterTeacher.isSelected()) {
+                if (dpStartDateTeacher != null && dpStartDateTeacher.getDate() != null) startDate = dpStartDateTeacher.getDate().toString() + " 00:00:00";
+                if (dpEndDateTeacher != null && dpStartDateTeacher.getDate() != null) endDate = dpEndDateTeacher.getDate().toString() + " 23:59:59";
             }
 
-            try {
-                CategoryFilterItem catItem = (cbCategoryTeacher != null) ? (CategoryFilterItem) cbCategoryTeacher.getSelectedItem() : null;
-                Integer catId = (catItem != null) ? catItem.id : null;
-                String status = (cbStatusTeacher != null) ? (String) cbStatusTeacher.getSelectedItem() : null;
-                if ("SEMUA STATUS".equalsIgnoreCase(status)) status = null;
+            List<Feedback> data = feedbackService.getFeedbackReportData("TEACHER", catId, status, keyword, startDate, endDate, currentUser);
+            String summary = "Kategori: " + (catItem != null ? catItem.label : "Semua")
+                    + "  |  Status: " + (status != null ? status : "Semua")
+                    + "  |  Total: " + data.size() + " Aspirasi Guru/Staf";
 
-                String keyword = (tfSearchTeacher != null) ? tfSearchTeacher.getText() : null;
-                if (keyword != null && keyword.trim().isEmpty()) keyword = null;
-
-                String startDate = null;
-                String endDate = null;
-                if (chkDateFilterTeacher != null && chkDateFilterTeacher.isSelected()) {
-                    if (dpStartDateTeacher != null && dpStartDateTeacher.getDate() != null) startDate = dpStartDateTeacher.getDate().toString() + " 00:00:00";
-                    if (dpEndDateTeacher != null && dpEndDateTeacher.getDate() != null) endDate = dpEndDateTeacher.getDate().toString() + " 23:59:59";
-                }
-
-                List<Feedback> data = feedbackService.getFeedbackReportData("TEACHER", catId, status, keyword, startDate, endDate, currentUser);
-                String summary = "Kategori: " + (catItem != null ? catItem.label : "Semua")
-                        + "  |  Status: " + (status != null ? status : "Semua")
-                        + "  |  Total: " + data.size() + " Aspirasi Guru/Staf";
-
-                if (pdf) {
-                    PdfReportGenerator.exportFeedbackReportPdf(out, summary, data);
-                } else {
-                    ExcelReportGenerator.exportFeedbackReport(out, summary, data);
-                }
-
-                int res = JOptionPane.showConfirmDialog(this,
-                        "Laporan berhasil dibuat:\n" + out.getAbsolutePath() + "\n\nBuka berkas sekarang?",
-                        "Ekspor Berhasil", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
-                if (res == JOptionPane.YES_OPTION && Desktop.isDesktopSupported()) {
-                    try { Desktop.getDesktop().open(out); } catch (Exception ignored) {}
-                }
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
+            id.sch.smktanjungpriok2.kesiswaan.ui.report.PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Rekapitulasi Usulan & Aspirasi Guru",
+                    "Laporan_Aspirasi_Guru_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportFeedbackReportPdf(out, summary, data),
+                    out -> ExcelReportGenerator.exportFeedbackReport(out, summary, data),
+                    pdf
+            );
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 

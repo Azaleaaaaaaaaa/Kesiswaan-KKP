@@ -56,6 +56,7 @@ public class ReportRoleAccessTest {
             adminUser.setUsername("admin");
             adminUser.setRole(Role.ADMIN);
         }
+        id.sch.smktanjungpriok2.kesiswaan.config.AppSession.setSession(adminUser);
         if (bkUser == null) {
             bkUser = new User();
             bkUser.setId(2);

@@ -46,4 +46,18 @@ public class DatabaseConfigTest {
         assertNotNull(loggedInUser);
         assertEquals("admin", loggedInUser.getUsername());
     }
+
+    @Test
+    public void testIsolatedTestDatabaseAndPortableUploadsPath() {
+        java.io.File dbFile = DatabaseConfig.getDatabaseFile();
+        assertTrue(dbFile.getAbsolutePath().contains("test-db"),
+                "Unit test harus berjalan di database terisolasi (target/test-db), bukan database lokal produksi.");
+
+        java.io.File uploadsDir = DatabaseConfig.getUploadsDirectory("violations");
+        assertTrue(uploadsDir.exists() && uploadsDir.isDirectory());
+
+        java.io.File resolved = DatabaseConfig.resolveStoredFile("uploads/violations/dummy.jpg");
+        assertNotNull(resolved);
+        assertEquals("dummy.jpg", resolved.getName());
+    }
 }

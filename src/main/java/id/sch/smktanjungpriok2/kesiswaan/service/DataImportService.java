@@ -71,6 +71,14 @@ public class DataImportService {
             classMap.put(normalizeText(c.getClassName()), c);
         }
 
+        // Preload seluruh siswa eksisting sekali untuk menghindari N+1 query per baris Excel
+        Map<String, Student> existingByNisMap = new HashMap<>();
+        for (Student existingStudent : studentDao.search(null, null, null)) {
+            if (existingStudent.getNis() != null && !existingStudent.getNis().isBlank()) {
+                existingByNisMap.put(existingStudent.getNis().trim(), existingStudent);
+            }
+        }
+
         DataFormatter formatter = new DataFormatter();
         Set<String> seenNisInFile = new HashSet<>();
 
@@ -161,7 +169,7 @@ public class DataImportService {
                 importRow.setParentPhone(getCellText(row, colMap.get("parentPhone"), formatter));
 
                 // Validasi data baris
-                validateStudentRow(importRow, classMap, seenNisInFile);
+                validateStudentRow(importRow, classMap, seenNisInFile, existingByNisMap);
                 result.addRow(importRow, importRow.getValidationStatus());
             }
         }
@@ -169,7 +177,7 @@ public class DataImportService {
         return result;
     }
 
-    private void validateStudentRow(StudentImportRow row, Map<String, ClassRoom> classMap, Set<String> seenNisInFile) {
+    private void validateStudentRow(StudentImportRow row, Map<String, ClassRoom> classMap, Set<String> seenNisInFile, Map<String, Student> existingByNisMap) {
         if (row.getFullName().toUpperCase().contains("(CONTOH")) {
             row.setValidationStatus(ImportStatus.ERROR);
             row.setValidationMessage("Baris contoh template, mohon hapus atau ganti dengan data riil.");
@@ -216,8 +224,8 @@ public class DataImportService {
         }
         seenNisInFile.add(row.getNis());
 
-        // Cek duplikasi di basis data
-        Student existing = studentDao.findByNis(row.getNis());
+        // Cek duplikasi di basis data (lookup in-memory O(1))
+        Student existing = existingByNisMap.get(row.getNis());
         if (existing != null) {
             row.setValidationStatus(ImportStatus.DUPLICATE);
             row.setExistingStudentId(existing.getId());

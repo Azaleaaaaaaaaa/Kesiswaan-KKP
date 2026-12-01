@@ -604,10 +604,7 @@ public class ViolationEntryDialog extends JDialog {
         String storedPhotoPath = null;
         if (selectedPhotoFile != null && selectedPhotoFile.exists()) {
             try {
-                File uploadDir = new File("uploads/violations");
-                if (!uploadDir.exists()) {
-                    uploadDir.mkdirs();
-                }
+                File uploadDir = id.sch.smktanjungpriok2.kesiswaan.config.DatabaseConfig.getUploadsDirectory("violations");
                 String ext = "jpg";
                 int dot = selectedPhotoFile.getName().lastIndexOf('.');
                 if (dot > 0) ext = selectedPhotoFile.getName().substring(dot + 1);
@@ -615,7 +612,7 @@ public class ViolationEntryDialog extends JDialog {
                 String newName = "EV_" + System.currentTimeMillis() + "_" + s.getNis() + "." + ext;
                 File destFile = new File(uploadDir, newName);
                 Files.copy(selectedPhotoFile.toPath(), destFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                storedPhotoPath = destFile.getPath();
+                storedPhotoPath = "uploads/violations/" + newName;
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Gagal mengunggah foto bukti: " + ex.getMessage(), "Kesalahan File", JOptionPane.ERROR_MESSAGE);
                 return;

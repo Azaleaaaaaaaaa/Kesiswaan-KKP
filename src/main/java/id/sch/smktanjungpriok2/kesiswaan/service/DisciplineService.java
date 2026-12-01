@@ -138,19 +138,31 @@ public class DisciplineService {
         int previousPoints = violationDao.calculateStudentPoints(violation.getStudentId(), violation.getAcademicYearId());
         SanctionLevel prevLevel = determineSanctionLevel(previousPoints);
 
-        // Simpan transaksi pelanggaran
-        int violationId = violationDao.insertViolation(violation);
-        violation.setId(violationId);
+        // Simpan transaksi pelanggaran dan sanksi awal secara atomik dalam 1 transaksi JDBC
+        int violationId;
+        try (java.sql.Connection conn = id.sch.smktanjungpriok2.kesiswaan.config.DatabaseConfig.getConnection()) {
+            conn.setAutoCommit(false);
+            try {
+                violationId = violationDao.insertViolation(conn, violation);
+                violation.setId(violationId);
 
-        // Buat pencatatan tindak lanjut default (Status PROSES)
-        SanctionAction sa = new SanctionAction();
-        sa.setViolationId(violationId);
-        sa.setActionType("Pencatatan Poin & Pembinaan Awal");
-        sa.setStatus(SanctionStatus.PROSES);
-        sa.setFollowUpDate(violation.getIncidentDate());
-        sa.setHandledByTeacherId(violation.getReportedByTeacherId());
-        sa.setNotes("Pelanggaran dicatat oleh guru/petugas.");
-        sanctionActionDao.insertSanction(sa);
+                SanctionAction sa = new SanctionAction();
+                sa.setViolationId(violationId);
+                sa.setActionType("Pencatatan Poin & Pembinaan Awal");
+                sa.setStatus(SanctionStatus.PROSES);
+                sa.setFollowUpDate(violation.getIncidentDate());
+                sa.setHandledByTeacherId(violation.getReportedByTeacherId());
+                sa.setNotes("Pelanggaran dicatat oleh guru/petugas.");
+                sanctionActionDao.insertSanction(conn, sa);
+
+                conn.commit();
+            } catch (Exception ex) {
+                conn.rollback();
+                throw ex;
+            }
+        } catch (java.sql.SQLException e) {
+            throw new RuntimeException("Gagal menyimpan pelanggaran dan tindak lanjut awal: " + e.getMessage(), e);
+        }
 
         // Hitung poin total terbaru
         int newTotalPoints = violationDao.calculateStudentPoints(violation.getStudentId(), violation.getAcademicYearId());

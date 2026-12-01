@@ -1,5 +1,6 @@
 package id.sch.smktanjungpriok2.kesiswaan.service;
 
+import id.sch.smktanjungpriok2.kesiswaan.config.AppSession;
 import id.sch.smktanjungpriok2.kesiswaan.dao.UserDao;
 import id.sch.smktanjungpriok2.kesiswaan.model.Role;
 import id.sch.smktanjungpriok2.kesiswaan.model.User;
@@ -14,6 +15,13 @@ public class UserService {
 
     public UserService() {
         this.userDao = new UserDao();
+    }
+
+    private void ensureAdminAccess() {
+        User currentUser = AppSession.getCurrentUser();
+        if (currentUser == null || currentUser.getRole() != Role.ADMIN) {
+            throw new SecurityException("Akses ditolak: Hanya Administrator yang berhak mengelola akun pengguna.");
+        }
     }
 
     public User getUserById(int id) {
@@ -38,6 +46,7 @@ public class UserService {
     }
 
     public User createUser(String username, String fullName, String rawPassword, Role role, boolean isFirstLogin, boolean isActive) {
+        ensureAdminAccess();
         if (fullName == null || fullName.trim().isEmpty()) {
             throw new IllegalArgumentException("Nama Pengguna / Tampilan wajib diisi.");
         }
@@ -68,6 +77,7 @@ public class UserService {
     }
 
     public boolean resetPassword(int userId, String newRawPassword) {
+        ensureAdminAccess();
         if (newRawPassword == null || newRawPassword.trim().length() < 6) {
             throw new IllegalArgumentException("Kata sandi baru minimal 6 karakter.");
         }
@@ -76,10 +86,12 @@ public class UserService {
     }
 
     public boolean toggleStatus(int userId, boolean currentActive) {
+        ensureAdminAccess();
         return userDao.updateStatus(userId, !currentActive);
     }
 
     public boolean updateRole(int userId, Role newRole, int currentLoggedInUserId) {
+        ensureAdminAccess();
         if (newRole == null) {
             throw new IllegalArgumentException("Silakan pilih peran pengguna yang valid.");
         }
@@ -90,6 +102,7 @@ public class UserService {
     }
 
     public boolean deleteUser(int userId, int currentLoggedInUserId) {
+        ensureAdminAccess();
         if (userId == currentLoggedInUserId) {
             throw new IllegalArgumentException("Anda tidak dapat menghapus akun yang sedang Anda gunakan saat ini.");
         }

@@ -33,7 +33,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Panel Pusat Pelaporan Eksekutif Terpadu (Excel .xlsx & PDF Resmi Ber-Kop Surat) (LAP-01 s/d LAP-05).
+ * Panel Pusat Pelaporan Eksekutif Terpadu (Excel .xlsx & PDF Resmi Ber-Kop
+ * Surat) (LAP-01 s/d LAP-05).
  */
 public class ReportPanel extends JPanel {
 
@@ -98,7 +99,8 @@ public class ReportPanel extends JPanel {
     }
 
     /**
-     * Memeriksa apakah pengguna memiliki hak akses penuh melihat seluruh laporan kedisiplinan sekolah.
+     * Memeriksa apakah pengguna memiliki hak akses penuh melihat seluruh laporan
+     * kedisiplinan sekolah.
      */
     public boolean canAccessFullDisciplineReport() {
         return currentUser == null
@@ -108,22 +110,26 @@ public class ReportPanel extends JPanel {
     }
 
     /**
-     * Memeriksa apakah pengguna adalah Wali Kelas yang berhak atas laporan rombel binaannya.
-     * Mendukung pengenalan de jure (Role.WALI_KELAS) maupun de facto (memiliki homeroomClass aktif).
+     * Memeriksa apakah pengguna adalah Wali Kelas yang berhak atas laporan rombel
+     * binaannya.
+     * Mendukung pengenalan de jure (Role.WALI_KELAS) maupun de facto (memiliki
+     * homeroomClass aktif).
      */
     public boolean canAccessHomeroomDisciplineReport() {
         return currentUser != null && (currentUser.getRole() == Role.WALI_KELAS || homeroomClass != null);
     }
 
     /**
-     * Menentukan apakah Kartu Laporan Kedisiplinan aktif (#3) ditampilkan atau diganti Kartu Akses Terbatas (Lock).
+     * Menentukan apakah Kartu Laporan Kedisiplinan aktif (#3) ditampilkan atau
+     * diganti Kartu Akses Terbatas (Lock).
      */
     public boolean canViewDisciplineReportCard() {
         return canAccessFullDisciplineReport() || canAccessHomeroomDisciplineReport();
     }
 
     /**
-     * Menentukan apakah pengguna berhak mengakses dan mengekspor Laporan Aspirasi Sekolah (#5).
+     * Menentukan apakah pengguna berhak mengakses dan mengekspor Laporan Aspirasi
+     * Sekolah (#5).
      * Khusus Administrator dan Kepala Sekolah.
      */
     public boolean canAccessFeedbackReport() {
@@ -143,7 +149,8 @@ public class ReportPanel extends JPanel {
         lblTitle.setFont(UiTheme.font(Font.BOLD, 16.5f));
         lblTitle.setForeground(UiTheme.ON_SURFACE);
 
-        JLabel lblSub = new JLabel("Cetak laporan PDF ber-kop resmi SMK Tanjung Priok 2 atau ekspor spreadsheet Microsoft Excel (.xlsx).");
+        JLabel lblSub = new JLabel(
+                "Cetak laporan PDF ber-kop resmi SMK Tanjung Priok 2 atau ekspor spreadsheet Microsoft Excel (.xlsx).");
         lblSub.setFont(UiTheme.font(Font.PLAIN, 12f));
         lblSub.setForeground(UiTheme.ON_SURFACE_VARIANT);
         titleBox.add(lblTitle);
@@ -195,15 +202,14 @@ public class ReportPanel extends JPanel {
                 "1. Laporan Master Data Kesiswaan",
                 "Rekapitulasi biodata induk siswa per rombel kelas dan status akademik (LAP-02).",
                 "school",
-                UiTheme.PRIMARY
-        );
+                UiTheme.PRIMARY);
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints gbc = createFormGbc();
 
         cbMasterClass = new JComboBox<>();
-        cbMasterStatus = new JComboBox<>(new String[]{"SEMUA", "AKTIF", "LULUS", "PINDAH", "DROPOUT"});
+        cbMasterStatus = new JComboBox<>(new String[] { "SEMUA", "AKTIF", "LULUS", "PINDAH", "DROPOUT" });
         cbMasterStatus.setSelectedItem("AKTIF");
 
         addFormRow(form, gbc, 0, "Rombel Kelas:", cbMasterClass);
@@ -214,8 +220,7 @@ public class ReportPanel extends JPanel {
                 "Cetak PDF Data Siswa",
                 "Ekspor Excel (.xlsx)",
                 () -> exportMasterStudent(true),
-                () -> exportMasterStudent(false)
-        ), BorderLayout.SOUTH);
+                () -> exportMasterStudent(false)), BorderLayout.SOUTH);
         return card;
     }
 
@@ -224,8 +229,7 @@ public class ReportPanel extends JPanel {
                 "2. Laporan Rekapitulasi Presensi",
                 "Rekapitulasi bulanan H, S, I, A, persentase kehadiran, dan deteksi alpa kritis (LAP-03).",
                 "calendar_today",
-                UiTheme.SUCCESS
-        );
+                UiTheme.SUCCESS);
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
@@ -251,8 +255,7 @@ public class ReportPanel extends JPanel {
                 "Cetak PDF Rekap",
                 "Ekspor Excel Rekap",
                 () -> exportAttendance(true),
-                () -> exportAttendance(false)
-        ), BorderLayout.SOUTH);
+                () -> exportAttendance(false)), BorderLayout.SOUTH);
         return card;
     }
 
@@ -267,16 +270,15 @@ public class ReportPanel extends JPanel {
                 "3. Laporan Kedisiplinan, Poin & Sanksi",
                 subDesc,
                 "gavel",
-                UiTheme.DANGER
-        );
+                UiTheme.DANGER);
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints gbc = createFormGbc();
 
         cbDiscClass = new JComboBox<>();
-        cbDiscSeverity = new JComboBox<>(new String[]{"SEMUA TINGKAT", "RINGAN", "SEDANG", "BERAT"});
-        cbDiscSanction = new JComboBox<>(new String[]{
+        cbDiscSeverity = new JComboBox<>(new String[] { "SEMUA TINGKAT", "RINGAN", "SEDANG", "BERAT" });
+        cbDiscSanction = new JComboBox<>(new String[] {
                 "SEMUA STATUS SANKSI",
                 "AMAN (< 30 Poin)",
                 "SP 1 (30 - 59 Poin)",
@@ -297,8 +299,7 @@ public class ReportPanel extends JPanel {
                 "Cetak PDF Pelanggaran",
                 "Ekspor Excel Pelanggaran",
                 () -> exportDiscipline(true),
-                () -> exportDiscipline(false)
-        ), BorderLayout.SOUTH);
+                () -> exportDiscipline(false)), BorderLayout.SOUTH);
         return card;
     }
 
@@ -307,10 +308,10 @@ public class ReportPanel extends JPanel {
                 "3. Laporan Kedisiplinan, Poin & Sanksi",
                 "Buku kendali riwayat pelanggaran siswa beserta rekap saldo poin dan status SP (LAP-04).",
                 "lock",
-                UiTheme.OUTLINE
-        );
+                UiTheme.OUTLINE);
 
-        RoundedPanel infoBox = new RoundedPanel(new BorderLayout(0, 10), 12, UiTheme.SURFACE_CONTAINER_LOW, UiTheme.CARD_BORDER);
+        RoundedPanel infoBox = new RoundedPanel(new BorderLayout(0, 10), 12, UiTheme.SURFACE_CONTAINER_LOW,
+                UiTheme.CARD_BORDER);
         infoBox.setBorder(new EmptyBorder(14, 16, 14, 16));
 
         JPanel badgeRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
@@ -322,16 +323,16 @@ public class ReportPanel extends JPanel {
         badge.setOpaque(true);
         badge.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(251, 191, 36), 1, true),
-                new EmptyBorder(3, 6, 3, 6)
-        ));
+                new EmptyBorder(3, 6, 3, 6)));
         badgeRow.add(badge);
         infoBox.add(badgeRow, BorderLayout.NORTH);
 
-        JLabel lblDesc = new JLabel("<html><body style='width: 250px; font-size: 11px; color: #475569; line-height: 1.4;'>"
-                + "Buku kendali riwayat pelanggaran dan rekapitulasi akumulasi poin sanksi siswa bersifat <b>konfidensial sekolah</b>.<br><br>"
-                + "Hak ekspor berkas resmi (PDF & Excel) hanya dapat diakses oleh <b>Kepala Sekolah</b>, <b>Guru BK</b>, <b>Admin TU</b>, dan <b>Wali Kelas</b> (khusus rombel binaannya).<br><br>"
-                + "Bagi Guru Pengajar / Piket yang memerlukan arsip laporan insiden, silakan berkoordinasi langsung dengan Tim Bimbingan Konseling (BK)."
-                + "</body></html>");
+        JLabel lblDesc = new JLabel(
+                "<html><body style='width: 250px; font-size: 11px; color: #475569; line-height: 1.4;'>"
+                        + "Buku kendali riwayat pelanggaran dan rekapitulasi akumulasi poin sanksi siswa bersifat <b>konfidensial sekolah</b>.<br><br>"
+                        + "Hak ekspor berkas resmi (PDF & Excel) hanya dapat diakses oleh <b>Kepala Sekolah</b>, <b>Guru BK</b>, <b>Admin TU</b>, dan <b>Wali Kelas</b> (khusus rombel binaannya).<br><br>"
+                        + "Bagi Guru Pengajar / Piket yang memerlukan arsip laporan insiden, silakan berkoordinasi langsung dengan Tim Bimbingan Konseling (BK)."
+                        + "</body></html>");
         infoBox.add(lblDesc, BorderLayout.CENTER);
 
         card.add(infoBox, BorderLayout.CENTER);
@@ -364,15 +365,14 @@ public class ReportPanel extends JPanel {
                 "4. Laporan Bimbingan Konseling & Kasus Siswa",
                 subDesc,
                 "support_agent",
-                UiTheme.WARNING
-        );
+                UiTheme.WARNING);
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints gbc = createFormGbc();
 
         cbBkClass = new JComboBox<>();
-        cbBkStatus = new JComboBox<>(new String[]{"SEMUA STATUS", "BARU", "PROSES", "SELESAI"});
+        cbBkStatus = new JComboBox<>(new String[] { "SEMUA STATUS", "BARU", "PROSES", "SELESAI" });
 
         chkBkDate = new JCheckBox("Saring Rentang Tanggal");
         chkBkDate.setOpaque(false);
@@ -414,7 +414,8 @@ public class ReportPanel extends JPanel {
         btnPdfDetail.setForeground(Color.WHITE);
         btnPdfDetail.setBackground(UiTheme.PRIMARY);
         btnPdfDetail.setPreferredSize(new Dimension(100, 36));
-        btnPdfDetail.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #4353FF; hoverBackground: #2333E7");
+        btnPdfDetail.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 10; background: #4353FF; hoverBackground: #2333E7");
         btnPdfDetail.addActionListener(e -> exportCounselingDetail(true));
 
         JButton btnExcelDetail = new JButton("Ekspor Excel Detail");
@@ -422,7 +423,8 @@ public class ReportPanel extends JPanel {
         btnExcelDetail.setForeground(Color.WHITE);
         btnExcelDetail.setBackground(UiTheme.SUCCESS);
         btnExcelDetail.setPreferredSize(new Dimension(100, 36));
-        btnExcelDetail.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #10B981; hoverBackground: #059669");
+        btnExcelDetail.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 10; background: #10B981; hoverBackground: #059669");
         btnExcelDetail.addActionListener(e -> exportCounselingDetail(false));
 
         rowDetail.add(btnPdfDetail);
@@ -463,16 +465,15 @@ public class ReportPanel extends JPanel {
                 "5. Laporan Rekapitulasi Aspirasi Sekolah",
                 "Rekapitulasi masukan siswa dan usulan kedinasan guru/staf beserta status penanganan (LAP-06).",
                 "support_agent",
-                UiTheme.PRIMARY
-        );
+                UiTheme.PRIMARY);
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setOpaque(false);
         GridBagConstraints gbc = createFormGbc();
 
-        cbFeedbackSenderType = new JComboBox<>(new String[]{"SEMUA", "SISWA", "GURU / STAF"});
+        cbFeedbackSenderType = new JComboBox<>(new String[] { "SEMUA", "SISWA", "GURU / STAF" });
         cbFeedbackCategory = new JComboBox<>();
-        cbFeedbackStatus = new JComboBox<>(new String[]{"SEMUA STATUS", "BARU", "DIBACA", "DIPROSES", "SELESAI"});
+        cbFeedbackStatus = new JComboBox<>(new String[] { "SEMUA STATUS", "BARU", "DIBACA", "DIPROSES", "SELESAI" });
 
         chkFeedbackDate = new JCheckBox("Tgl:");
         chkFeedbackDate.setFont(UiTheme.font(Font.BOLD, 12f));
@@ -505,8 +506,7 @@ public class ReportPanel extends JPanel {
                 "Cetak PDF Aspirasi",
                 "Ekspor Excel (.xlsx)",
                 () -> exportFeedback(true),
-                () -> exportFeedback(false)
-        ), BorderLayout.SOUTH);
+                () -> exportFeedback(false)), BorderLayout.SOUTH);
 
         return card;
     }
@@ -516,8 +516,7 @@ public class ReportPanel extends JPanel {
                 "5. Laporan Rekapitulasi Aspirasi Sekolah",
                 "Khusus Administrator & Kepala Sekolah (LAP-06).",
                 "support_agent",
-                UiTheme.ON_SURFACE_VARIANT
-        );
+                UiTheme.ON_SURFACE_VARIANT);
 
         JPanel infoBox = new JPanel(new BorderLayout(0, 8));
         infoBox.setOpaque(false);
@@ -532,15 +531,15 @@ public class ReportPanel extends JPanel {
         badge.setOpaque(true);
         badge.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(251, 191, 36), 1, true),
-                new EmptyBorder(3, 6, 3, 6)
-        ));
+                new EmptyBorder(3, 6, 3, 6)));
         badgeRow.add(badge);
         infoBox.add(badgeRow, BorderLayout.NORTH);
 
-        JLabel lblDesc = new JLabel("<html><body style='width: 250px; font-size: 11px; color: #475569; line-height: 1.4;'>"
-                + "Laporan rekapitulasi aspirasi dan usulan sekolah merupakan dokumen manajerial internal yang hanya dapat diakses dan diekspor oleh <b>Administrator TU</b> dan <b>Kepala Sekolah</b>.<br><br>"
-                + "Bagi Dewan Guru atau Staf yang memerlukan koordinasi tindak lanjut, silakan pantau status penanganan langsung melalui menu <b>Kotak Aspirasi</b>."
-                + "</body></html>");
+        JLabel lblDesc = new JLabel(
+                "<html><body style='width: 250px; font-size: 11px; color: #475569; line-height: 1.4;'>"
+                        + "Laporan rekapitulasi aspirasi dan usulan sekolah merupakan dokumen manajerial internal yang hanya dapat diakses dan diekspor oleh <b>Administrator TU</b> dan <b>Kepala Sekolah</b>.<br><br>"
+                        + "Bagi Dewan Guru atau Staf yang memerlukan koordinasi tindak lanjut, silakan pantau status penanganan langsung melalui menu <b>Kotak Aspirasi</b>."
+                        + "</body></html>");
         infoBox.add(lblDesc, BorderLayout.CENTER);
 
         card.add(infoBox, BorderLayout.CENTER);
@@ -630,7 +629,8 @@ public class ReportPanel extends JPanel {
         btnExcel.setForeground(Color.WHITE);
         btnExcel.setBackground(UiTheme.SUCCESS);
         btnExcel.setPreferredSize(new Dimension(100, 38));
-        btnExcel.putClientProperty(FlatClientProperties.STYLE, "arc: 10; background: #10B981; hoverBackground: #059669");
+        btnExcel.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 10; background: #10B981; hoverBackground: #059669");
         btnExcel.addActionListener(e -> onExcel.run());
 
         row.add(btnPdf);
@@ -646,7 +646,8 @@ public class ReportPanel extends JPanel {
             if (canAccessHomeroomDisciplineReport()) {
                 cbDiscClass.removeAllItems();
                 if (homeroomClass != null) {
-                    cbDiscClass.addItem(new ClassOption(homeroomClass.getId(), homeroomClass.getClassName() + " (Rombel Binaan)"));
+                    cbDiscClass.addItem(
+                            new ClassOption(homeroomClass.getId(), homeroomClass.getClassName() + " (Rombel Binaan)"));
                     cbDiscClass.setSelectedIndex(0);
                 } else {
                     cbDiscClass.addItem(new ClassOption(null, "Belum Ditugaskan Rombel Binaan"));
@@ -660,7 +661,8 @@ public class ReportPanel extends JPanel {
             if (canAccessHomeroomDisciplineReport()) {
                 cbBkClass.removeAllItems();
                 if (homeroomClass != null) {
-                    cbBkClass.addItem(new ClassOption(homeroomClass.getId(), homeroomClass.getClassName() + " (Rombel Binaan)"));
+                    cbBkClass.addItem(
+                            new ClassOption(homeroomClass.getId(), homeroomClass.getClassName() + " (Rombel Binaan)"));
                     cbBkClass.setSelectedIndex(0);
                 } else {
                     cbBkClass.addItem(new ClassOption(null, "Belum Ditugaskan Rombel Binaan"));
@@ -680,7 +682,8 @@ public class ReportPanel extends JPanel {
     }
 
     private void populateClassCombo(JComboBox<ClassOption> combo, List<ClassRoom> classes) {
-        if (combo == null) return;
+        if (combo == null)
+            return;
         combo.removeAllItems();
         combo.addItem(new ClassOption(null, "Semua Rombel Kelas"));
         for (ClassRoom cr : classes) {
@@ -688,53 +691,24 @@ public class ReportPanel extends JPanel {
         }
     }
 
-    private File chooseOutputFile(String defaultName, boolean pdf) {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle(pdf ? "Simpan Laporan Resmi PDF" : "Simpan Laporan Excel (.xlsx)");
-        String ext = pdf ? "pdf" : "xlsx";
-        chooser.setFileFilter(new FileNameExtensionFilter(
-                pdf ? "Dokumen PDF (*.pdf)" : "Microsoft Excel (*.xlsx)", ext));
-        chooser.setSelectedFile(new File(defaultName + "." + ext));
-
-        if (chooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-            File f = chooser.getSelectedFile();
-            if (!f.getName().toLowerCase().endsWith("." + ext)) {
-                f = new File(f.getParentFile(), f.getName() + "." + ext);
-            }
-            return f;
-        }
-        return null;
-    }
-
-    private void notifyExportSuccess(File file) {
-        int res = JOptionPane.showConfirmDialog(this,
-                "Berkas laporan berhasil dibuat:\n" + file.getAbsolutePath() + "\n\nBuka berkas sekarang?",
-                "Ekspor Laporan Berhasil", JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE);
-        if (res == JOptionPane.YES_OPTION && Desktop.isDesktopSupported()) {
-            try {
-                Desktop.getDesktop().open(file);
-            } catch (Exception ignored) {
-            }
-        }
-    }
-
     private void exportMasterStudent(boolean pdf) {
         ClassOption cls = (ClassOption) cbMasterClass.getSelectedItem();
         String status = (String) cbMasterStatus.getSelectedItem();
-        File out = chooseOutputFile("Laporan_Data_Siswa_" + LocalDate.now(), pdf);
-        if (out == null) return;
 
         try {
             List<Student> data = reportService.getMasterStudentReport(cls != null ? cls.id : null, status);
-            String summary = "Kelas: " + (cls != null ? cls.label : "Semua") + "  |  Status: " + status + "  |  Total: " + data.size() + " Siswa";
-            if (pdf) {
-                PdfReportGenerator.exportMasterStudentsPdf(out, summary, data);
-            } else {
-                ExcelReportGenerator.exportMasterStudents(out, summary, data);
-            }
-            notifyExportSuccess(out);
+            String summary = "Kelas: " + (cls != null ? cls.label : "Semua") + "  |  Status: " + status + "  |  Total: "
+                    + data.size() + " Siswa";
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Induk Data Kesiswaan",
+                    "Laporan_Data_Siswa_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportMasterStudentsPdf(out, summary, data),
+                    out -> ExcelReportGenerator.exportMasterStudents(out, summary, data),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -744,20 +718,20 @@ public class ReportPanel extends JPanel {
         int year = (Integer) spAttYear.getValue();
         String period = MONTH_NAMES[month - 1] + " " + year;
 
-        File out = chooseOutputFile("Laporan_Rekap_Presensi_" + year + "_" + month, pdf);
-        if (out == null) return;
-
         try {
-            List<AttendanceSummary> data = reportService.getAttendanceRecapReport(cls != null ? cls.id : null, year, month);
+            List<AttendanceSummary> data = reportService.getAttendanceRecapReport(cls != null ? cls.id : null, year,
+                    month);
             String className = cls != null ? cls.label : "Semua Rombel Kelas";
-            if (pdf) {
-                PdfReportGenerator.exportAttendanceRecapPdf(out, className, period, data);
-            } else {
-                ExcelReportGenerator.exportAttendanceRecap(out, className, period, data);
-            }
-            notifyExportSuccess(out);
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Rekapitulasi Presensi (" + period + ")",
+                    "Laporan_Rekap_Presensi_" + year + "_" + month,
+                    out -> PdfReportGenerator.exportAttendanceRecapPdf(out, className, period, data),
+                    out -> ExcelReportGenerator.exportAttendanceRecap(out, className, period, data),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan presensi: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan presensi: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -782,9 +756,6 @@ public class ReportPanel extends JPanel {
             default -> null;
         };
 
-        File out = chooseOutputFile("Laporan_Kedisiplinan_Poin_" + LocalDate.now(), pdf);
-        if (out == null) return;
-
         try {
             Integer classId = cls != null ? cls.id : null;
             if (canAccessHomeroomDisciplineReport() && homeroomClass != null) {
@@ -792,7 +763,8 @@ public class ReportPanel extends JPanel {
             }
 
             List<Violation> violations = reportService.getViolationReport(currentUser, classId, sev, null, null);
-            List<StudentDisciplineSummary> summaries = reportService.getDisciplineSummaryReport(currentUser, classId, sanc);
+            List<StudentDisciplineSummary> summaries = reportService.getDisciplineSummaryReport(currentUser, classId,
+                    sanc);
 
             String classDisplay = (cls != null ? cls.label : "Semua");
             if (canAccessHomeroomDisciplineReport() && homeroomClass != null) {
@@ -803,14 +775,16 @@ public class ReportPanel extends JPanel {
                     + "  |  Tingkat: " + (sev != null ? sev.getDisplayName() : "Semua")
                     + "  |  Ambang: " + (sanc != null ? sanc.getDisplayName() : "Semua");
 
-            if (pdf) {
-                PdfReportGenerator.exportViolationReportPdf(out, filterSummary, violations, summaries);
-            } else {
-                ExcelReportGenerator.exportViolationReport(out, filterSummary, violations, summaries);
-            }
-            notifyExportSuccess(out);
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Kedisiplinan, Poin & Sanksi",
+                    "Laporan_Kedisiplinan_Poin_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportViolationReportPdf(out, filterSummary, violations, summaries),
+                    out -> ExcelReportGenerator.exportViolationReport(out, filterSummary, violations, summaries),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan kedisiplinan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan kedisiplinan: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -819,19 +793,18 @@ public class ReportPanel extends JPanel {
         String end = chkBkDate.isSelected() ? dpBkEnd.getDate().toString() : null;
         String period = (start != null && end != null) ? (start + " s/d " + end) : "Seluruh Periode Tahun Ajaran";
 
-        File out = chooseOutputFile("Laporan_Statistik_BK_" + LocalDate.now(), pdf);
-        if (out == null) return;
-
         try {
             List<CounselingCategoryStat> stats = reportService.getCounselingStatistics(start, end);
-            if (pdf) {
-                PdfReportGenerator.exportCounselingStatsPdf(out, period, stats);
-            } else {
-                ExcelReportGenerator.exportCounselingStats(out, period, stats);
-            }
-            notifyExportSuccess(out);
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Statistik Layanan Bimbingan Konseling",
+                    "Laporan_Statistik_BK_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportCounselingStatsPdf(out, period, stats),
+                    out -> ExcelReportGenerator.exportCounselingStats(out, period, stats),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor statistik BK: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau statistik BK: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -850,16 +823,14 @@ public class ReportPanel extends JPanel {
         String start = chkBkDate.isSelected() ? dpBkStart.getDate().toString() : null;
         String end = chkBkDate.isSelected() ? dpBkEnd.getDate().toString() : null;
 
-        File out = chooseOutputFile("Laporan_Detail_Kasus_BK_" + LocalDate.now(), pdf);
-        if (out == null) return;
-
         try {
             Integer classId = cls != null ? cls.id : null;
             if (canAccessHomeroomDisciplineReport() && homeroomClass != null) {
                 classId = homeroomClass.getId();
             }
 
-            List<CounselingDetailItem> items = reportService.getCounselingDetailReport(currentUser, classId, status, start, end);
+            List<CounselingDetailItem> items = reportService.getCounselingDetailReport(currentUser, classId, status,
+                    start, end);
 
             String classDisplay = (cls != null ? cls.label : "Semua");
             if (canAccessHomeroomDisciplineReport() && homeroomClass != null) {
@@ -871,25 +842,29 @@ public class ReportPanel extends JPanel {
                     + "  |  Status: " + (status != null ? status : "Semua")
                     + "  |  Periode: " + periodDisplay;
 
-            if (pdf) {
-                PdfReportGenerator.exportCounselingDetailPdf(out, filterSummary, items);
-            } else {
-                ExcelReportGenerator.exportCounselingDetailExcel(out, filterSummary, items);
-            }
-            notifyExportSuccess(out);
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Detail Kasus BK & Kedisiplinan Siswa",
+                    "Laporan_Detail_Kasus_BK_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportCounselingDetailPdf(out, filterSummary, items),
+                    out -> ExcelReportGenerator.exportCounselingDetailExcel(out, filterSummary, items),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan detail BK: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan detail BK: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void exportFeedback(boolean pdf) {
         if (!canAccessFeedbackReport()) {
-            JOptionPane.showMessageDialog(this, "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan aspirasi.",
+            JOptionPane.showMessageDialog(this,
+                    "Akses ditolak: Hanya Administrator dan Kepala Sekolah yang berhak mengekspor laporan aspirasi.",
                     "Akses Terbatas", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        String senderTypeRaw = (cbFeedbackSenderType != null) ? (String) cbFeedbackSenderType.getSelectedItem() : "SEMUA";
+        String senderTypeRaw = (cbFeedbackSenderType != null) ? (String) cbFeedbackSenderType.getSelectedItem()
+                : "SEMUA";
         String senderType;
         if ("SISWA".equalsIgnoreCase(senderTypeRaw)) {
             senderType = "SISWA";
@@ -899,11 +874,13 @@ public class ReportPanel extends JPanel {
             senderType = null;
         }
 
-        CategoryOption catOpt = (cbFeedbackCategory != null) ? (CategoryOption) cbFeedbackCategory.getSelectedItem() : null;
+        CategoryOption catOpt = (cbFeedbackCategory != null) ? (CategoryOption) cbFeedbackCategory.getSelectedItem()
+                : null;
         Integer categoryId = (catOpt != null) ? catOpt.id : null;
 
         String statusRaw = (cbFeedbackStatus != null) ? (String) cbFeedbackStatus.getSelectedItem() : "SEMUA STATUS";
-        String status = ("SEMUA STATUS".equalsIgnoreCase(statusRaw) || "SEMUA".equalsIgnoreCase(statusRaw)) ? null : statusRaw;
+        String status = ("SEMUA STATUS".equalsIgnoreCase(statusRaw) || "SEMUA".equalsIgnoreCase(statusRaw)) ? null
+                : statusRaw;
 
         String startDate = null;
         String endDate = null;
@@ -916,11 +893,9 @@ public class ReportPanel extends JPanel {
             }
         }
 
-        File out = chooseOutputFile("Laporan_Aspirasi_Sekolah_" + LocalDate.now(), pdf);
-        if (out == null) return;
-
         try {
-            List<Feedback> data = reportService.getFeedbackReport(currentUser, senderType, categoryId, status, startDate, endDate);
+            List<Feedback> data = reportService.getFeedbackReport(currentUser, senderType, categoryId, status,
+                    startDate, endDate);
             String periodDisplay = (startDate != null && endDate != null)
                     ? (startDate.substring(0, 10) + " s/d " + endDate.substring(0, 10))
                     : "Seluruh Periode";
@@ -930,14 +905,16 @@ public class ReportPanel extends JPanel {
                     + "  |  Periode: " + periodDisplay
                     + "  |  Total: " + data.size() + " Aspirasi";
 
-            if (pdf) {
-                PdfReportGenerator.exportFeedbackReportPdf(out, summary, data);
-            } else {
-                ExcelReportGenerator.exportFeedbackReport(out, summary, data);
-            }
-            notifyExportSuccess(out);
+            PdfPreviewDialog.showPreview(
+                    this,
+                    "Laporan Rekapitulasi Aspirasi & Usulan Sekolah",
+                    "Laporan_Aspirasi_Sekolah_" + LocalDate.now(),
+                    out -> PdfReportGenerator.exportFeedbackReportPdf(out, summary, data),
+                    out -> ExcelReportGenerator.exportFeedbackReport(out, summary, data),
+                    pdf
+            );
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mengekspor laporan aspirasi: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau laporan aspirasi: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 

@@ -14,10 +14,17 @@ import java.util.List;
 public class SanctionActionDao {
 
     public int insertSanction(SanctionAction sa) {
+        try (Connection conn = DatabaseConfig.getConnection()) {
+            return insertSanction(conn, sa);
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal mencatat tindakan sanksi: " + e.getMessage(), e);
+        }
+    }
+
+    public int insertSanction(Connection conn, SanctionAction sa) throws SQLException {
         String sql = "INSERT INTO sanction_actions (violation_id, action_type, notes, status, follow_up_date, handled_by_teacher_id) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DatabaseConfig.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, sa.getViolationId());
             ps.setString(2, sa.getActionType());
             ps.setString(3, sa.getNotes());
@@ -37,8 +44,6 @@ public class SanctionActionDao {
                     return id;
                 }
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Gagal mencatat tindakan sanksi: " + e.getMessage(), e);
         }
         return 0;
     }

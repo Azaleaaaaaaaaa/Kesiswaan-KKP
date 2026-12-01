@@ -118,11 +118,18 @@ public class ViolationDao {
     // ==========================================
 
     public int insertViolation(Violation v) {
+        try (Connection conn = DatabaseConfig.getConnection()) {
+            return insertViolation(conn, v);
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menyimpan transaksi pelanggaran: " + e.getMessage(), e);
+        }
+    }
+
+    public int insertViolation(Connection conn, Violation v) throws SQLException {
         String sql = "INSERT INTO violations (student_id, violation_type_id, reported_by_teacher_id, reported_by_user_id, "
                 + "academic_year_id, incident_date, incident_time, evidence_photo_path, description) "
                 + "VALUES (?, ?, ?, (SELECT id FROM users WHERE id = ?), ?, ?, ?, ?, ?)";
-        try (Connection conn = DatabaseConfig.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, v.getStudentId());
             ps.setInt(2, v.getViolationTypeId());
             if (v.getReportedByTeacherId() != null && v.getReportedByTeacherId() > 0) {
@@ -149,8 +156,6 @@ public class ViolationDao {
                     return id;
                 }
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Gagal menyimpan transaksi pelanggaran: " + e.getMessage(), e);
         }
         return 0;
     }

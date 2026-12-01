@@ -20,17 +20,24 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Dialog konfirmasi dan penerbitan Dokumen Resmi Kedisiplinan Siswa format PDF (OpenPDF)
- * Mendukung opsi Surat Peringatan & Pernyataan Siswa (SP 1 / SP 2) maupun Surat Panggilan Orang Tua Resmi (SP 1 / SP 2 / SP 3).
+ * Dialog konfirmasi dan penerbitan Dokumen Resmi Kedisiplinan Siswa format PDF
+ * (OpenPDF)
+ * Mendukung opsi Surat Peringatan & Pernyataan Siswa (SP 1 / SP 2) maupun Surat
+ * Panggilan Orang Tua Resmi (SP 1 / SP 2 / SP 3).
  */
 public class ParentNoticeDialog extends JDialog {
 
     public enum NoticeDocumentType {
-        SP1_SISWA("1. Surat Peringatan 1 (SP 1) & Surat Pernyataan Siswa (Ambang 30 Poin)", true, "SURAT PERINGATAN 1 (SP 1)", "Surat_Peringatan_1_"),
-        SP2_SISWA("2. Surat Peringatan 2 (SP 2) & Surat Perjanjian Siswa (Ambang 60 Poin)", true, "SURAT PERINGATAN 2 (SP 2)", "Surat_Peringatan_2_"),
-        PANGGILAN_ORTU_SP1("3. Surat Panggilan Orang Tua / Wali - Tahap I (Ambang SP 1)", false, "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 1)", "Surat_Panggilan_Ortu_SP1_"),
-        PANGGILAN_ORTU_SP2("4. Surat Panggilan Orang Tua / Wali - Tahap II (Ambang SP 2)", false, "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 2)", "Surat_Panggilan_Ortu_SP2_"),
-        PANGGILAN_ORTU_SP3("5. Surat Panggilan Orang Tua Terakhir / Kasus Kritis (Ambang SP 3 - 100 Poin)", false, "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 3 - Konferensi Kasus)", "Surat_Panggilan_Ortu_SP3_");
+        SP1_SISWA("1. Surat Peringatan 1 (SP 1) & Surat Pernyataan Siswa (Ambang 30 Poin)", true,
+                "SURAT PERINGATAN 1 (SP 1)", "Surat_Peringatan_1_"),
+        SP2_SISWA("2. Surat Peringatan 2 (SP 2) & Surat Perjanjian Siswa (Ambang 60 Poin)", true,
+                "SURAT PERINGATAN 2 (SP 2)", "Surat_Peringatan_2_"),
+        PANGGILAN_ORTU_SP1("3. Surat Panggilan Orang Tua / Wali - Tahap I (Ambang SP 1)", false,
+                "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 1)", "Surat_Panggilan_Ortu_SP1_"),
+        PANGGILAN_ORTU_SP2("4. Surat Panggilan Orang Tua / Wali - Tahap II (Ambang SP 2)", false,
+                "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 2)", "Surat_Panggilan_Ortu_SP2_"),
+        PANGGILAN_ORTU_SP3("5. Surat Panggilan Orang Tua Terakhir / Kasus Kritis (Ambang SP 3 - 100 Poin)", false,
+                "Surat Panggilan Orang Tua / Wali Siswa (Ambang SP 3 - Konferensi Kasus)", "Surat_Panggilan_Ortu_SP3_");
 
         private final String displayName;
         private final boolean studentWarning;
@@ -44,13 +51,26 @@ public class ParentNoticeDialog extends JDialog {
             this.filePrefix = filePrefix;
         }
 
-        public String getDisplayName() { return displayName; }
-        public boolean isStudentWarning() { return studentWarning; }
-        public String getOfficialSubject() { return officialSubject; }
-        public String getFilePrefix() { return filePrefix; }
+        public String getDisplayName() {
+            return displayName;
+        }
+
+        public boolean isStudentWarning() {
+            return studentWarning;
+        }
+
+        public String getOfficialSubject() {
+            return officialSubject;
+        }
+
+        public String getFilePrefix() {
+            return filePrefix;
+        }
 
         @Override
-        public String toString() { return displayName; }
+        public String toString() {
+            return displayName;
+        }
     }
 
     private final DisciplineService disciplineService;
@@ -80,11 +100,13 @@ public class ParentNoticeDialog extends JDialog {
     private JTextField tfHomeroomTeacher;
     private JTextField tfPrincipalName;
 
-    public ParentNoticeDialog(Window owner, DisciplineService disciplineService, Student student, String className, int totalPoints) {
+    public ParentNoticeDialog(Window owner, DisciplineService disciplineService, Student student, String className,
+            int totalPoints) {
         this(owner, disciplineService, student, className, null, totalPoints);
     }
 
-    public ParentNoticeDialog(Window owner, DisciplineService disciplineService, Student student, String className, String homeroomTeacherName, int totalPoints) {
+    public ParentNoticeDialog(Window owner, DisciplineService disciplineService, Student student, String className,
+            String homeroomTeacherName, int totalPoints) {
         super(owner, "Penerbitan Dokumen Resmi Kedisiplinan Siswa", ModalityType.APPLICATION_MODAL);
         this.disciplineService = disciplineService;
         this.student = student;
@@ -127,14 +149,14 @@ public class ParentNoticeDialog extends JDialog {
         headerPanel.setBackground(Color.WHITE);
         headerPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 1, 0, UiTheme.CARD_BORDER),
-                new EmptyBorder(14, 20, 14, 20)
-        ));
+                new EmptyBorder(14, 20, 14, 20)));
 
         JLabel lblTitle = new JLabel("Penerbitan Dokumen Resmi Kedisiplinan Siswa (PDF)");
         lblTitle.setFont(UiTheme.font(Font.BOLD, 15f));
         lblTitle.setForeground(UiTheme.ON_SURFACE);
 
-        JLabel lblSubtitle = new JLabel("Pilih jenis dokumen: Surat Peringatan Siswa atau Surat Panggilan Resmi Orang Tua ber-kop sekolah");
+        JLabel lblSubtitle = new JLabel(
+                "Pilih jenis dokumen: Surat Peringatan Siswa atau Surat Panggilan Resmi Orang Tua ber-kop sekolah");
         lblSubtitle.setFont(UiTheme.font(Font.PLAIN, 12f));
         lblSubtitle.setForeground(UiTheme.ON_SURFACE_VARIANT);
 
@@ -156,21 +178,24 @@ public class ParentNoticeDialog extends JDialog {
         gbc.insets = new Insets(5, 6, 5, 6);
 
         // Row 0: Siswa Info Card
-        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
         JPanel infoCard = new JPanel(new GridLayout(1, 3, 10, 0));
         infoCard.setBackground(UiTheme.hex("#EFF6FF"));
         infoCard.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(UiTheme.hex("#BFDBFE"), 1, true),
-                new EmptyBorder(8, 14, 8, 14)
-        ));
+                new EmptyBorder(8, 14, 8, 14)));
 
-        JLabel lblSiswa = new JLabel("<html><b>Nama Siswa:</b><br>" + student.getFullName() + " (NIS: " + student.getNis() + ")</html>");
+        JLabel lblSiswa = new JLabel(
+                "<html><b>Nama Siswa:</b><br>" + student.getFullName() + " (NIS: " + student.getNis() + ")</html>");
         lblSiswa.setFont(UiTheme.font(Font.PLAIN, 12f));
 
         JLabel lblKelas = new JLabel("<html><b>Kelas:</b><br>" + className + "</html>");
         lblKelas.setFont(UiTheme.font(Font.PLAIN, 12f));
 
-        JLabel lblPoin = new JLabel("<html><b>Akumulasi Poin:</b><br><font color='#DC2626'><b>" + totalPoints + " Poin</b></font></html>");
+        JLabel lblPoin = new JLabel(
+                "<html><b>Akumulasi Poin:</b><br><font color='#DC2626'><b>" + totalPoints + " Poin</b></font></html>");
         lblPoin.setFont(UiTheme.font(Font.PLAIN, 12f));
 
         infoCard.add(lblSiswa);
@@ -181,7 +206,9 @@ public class ParentNoticeDialog extends JDialog {
         gbc.gridwidth = 1;
 
         // Row 1: Pilihan Jenis Dokumen
-        gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.weightx = 0.28;
         formPanel.add(createFieldLabel("Jenis Dokumen Resmi *"), gbc);
 
         cbDocumentType = new JComboBox<>(NoticeDocumentType.values());
@@ -198,68 +225,86 @@ public class ParentNoticeDialog extends JDialog {
         }
 
         cbDocumentType.addActionListener(e -> onDocumentTypeChanged());
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(cbDocumentType, gbc);
 
         // Row 2: Nomor Surat
-        gbc.gridx = 0; gbc.gridy = 2; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.weightx = 0.28;
         formPanel.add(createFieldLabel("Nomor Surat Resmi"), gbc);
 
         tfLetterNumber = new JTextField();
         tfLetterNumber.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfLetterNumber.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfLetterNumber, gbc);
 
         // Row 3: Komponen Jadwal Pertemuan Orang Tua (Conditional)
         lblMeetingDate = createFieldLabel("Hari & Tanggal Undangan *");
-        gbc.gridx = 0; gbc.gridy = 3; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.weightx = 0.28;
         formPanel.add(lblMeetingDate, gbc);
 
         dpMeetingDate = new DatePickerField();
         dpMeetingDate.setDate(LocalDate.now().plusDays(2));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(dpMeetingDate, gbc);
 
         lblMeetingTime = createFieldLabel("Waktu Pertemuan *");
-        gbc.gridx = 0; gbc.gridy = 4; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        gbc.weightx = 0.28;
         formPanel.add(lblMeetingTime, gbc);
 
         tfMeetingTime = new JTextField("08:30 WIB");
         tfMeetingTime.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfMeetingTime.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfMeetingTime, gbc);
 
         lblMeetingRoom = createFieldLabel("Tempat Pertemuan *");
-        gbc.gridx = 0; gbc.gridy = 5; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gbc.weightx = 0.28;
         formPanel.add(lblMeetingRoom, gbc);
 
         tfMeetingRoom = new JTextField("Ruang Bimbingan & Konseling (BK) SMK Tanjung Priok 2");
         tfMeetingRoom.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfMeetingRoom.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfMeetingRoom, gbc);
 
         // Row 3-Alt: Komponen Batas Pengembalian Surat Peringatan Siswa (Conditional)
         lblReturnDeadline = createFieldLabel("Batas Pengembalian Surat *");
-        gbc.gridx = 0; gbc.gridy = 3; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.weightx = 0.28;
         formPanel.add(lblReturnDeadline, gbc);
 
         dpReturnDeadline = new DatePickerField();
         dpReturnDeadline.setDate(LocalDate.now().plusDays(3));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(dpReturnDeadline, gbc);
 
         // Catatan Surat Pernyataan Siswa
-        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        gbc.gridwidth = 2;
         pnlStudentNote = new JPanel(new BorderLayout());
         pnlStudentNote.setBackground(Color.decode("#F0FDF4"));
         pnlStudentNote.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(Color.decode("#86EFAC"), 1, true),
-                new EmptyBorder(8, 12, 8, 12)
-        ));
-        JLabel lblNote = new JLabel("<html><b>Catatan Pembinaan:</b> Surat Peringatan & Pernyataan ini diserahkan langsung kepada siswa untuk ditandatangani siswa dan orang tua/wali di rumah, kemudian diserahkan kembali ke sekolah.</html>");
+                new EmptyBorder(8, 12, 8, 12)));
+        JLabel lblNote = new JLabel(
+                "<html><b>Catatan Pembinaan:</b> Surat Peringatan & Pernyataan ini diserahkan langsung kepada siswa untuk ditandatangani siswa dan orang tua/wali di rumah, kemudian diserahkan kembali ke sekolah.</html>");
         lblNote.setFont(UiTheme.font(Font.PLAIN, 11.5f));
         lblNote.setForeground(Color.decode("#166534"));
         pnlStudentNote.add(lblNote, BorderLayout.CENTER);
@@ -268,31 +313,41 @@ public class ParentNoticeDialog extends JDialog {
         gbc.gridwidth = 1;
 
         // Row 6: Pejabat Tanda Tangan
-        gbc.gridx = 0; gbc.gridy = 6; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 6;
+        gbc.weightx = 0.28;
         formPanel.add(createFieldLabel("Nama Guru BK"), gbc);
 
         tfCounselorName = new JTextField("Afrita Bachtiar");
         tfCounselorName.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfCounselorName.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfCounselorName, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 7; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 7;
+        gbc.weightx = 0.28;
         formPanel.add(createFieldLabel("Nama Wali Kelas"), gbc);
 
-        tfHomeroomTeacher = new JTextField(homeroomTeacherName != null ? homeroomTeacherName : ("Wali Kelas " + className));
+        tfHomeroomTeacher = new JTextField(
+                homeroomTeacherName != null ? homeroomTeacherName : ("Wali Kelas " + className));
         tfHomeroomTeacher.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfHomeroomTeacher.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfHomeroomTeacher, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 8; gbc.weightx = 0.28;
+        gbc.gridx = 0;
+        gbc.gridy = 8;
+        gbc.weightx = 0.28;
         formPanel.add(createFieldLabel("Kepala Sekolah"), gbc);
 
         tfPrincipalName = new JTextField("Drs. H. Supriyanto, M.Pd.");
         tfPrincipalName.setFont(UiTheme.font(Font.PLAIN, 12.5f));
         tfPrincipalName.setPreferredSize(new Dimension(0, 34));
-        gbc.gridx = 1; gbc.weightx = 0.72;
+        gbc.gridx = 1;
+        gbc.weightx = 0.72;
         formPanel.add(tfPrincipalName, gbc);
 
         add(formPanel, BorderLayout.CENTER);
@@ -302,8 +357,7 @@ public class ParentNoticeDialog extends JDialog {
         footerPanel.setBackground(Color.WHITE);
         footerPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, UiTheme.CARD_BORDER),
-                new EmptyBorder(0, 15, 0, 15)
-        ));
+                new EmptyBorder(0, 15, 0, 15)));
 
         JButton btnCancel = new JButton("Batal");
         btnCancel.setFont(UiTheme.font(Font.PLAIN, 12.5f));
@@ -339,7 +393,8 @@ public class ParentNoticeDialog extends JDialog {
 
     private void onDocumentTypeChanged() {
         NoticeDocumentType type = (NoticeDocumentType) cbDocumentType.getSelectedItem();
-        if (type == null) return;
+        if (type == null)
+            return;
 
         int randomNum = (int) (Math.random() * 800 + 100);
         int year = LocalDate.now().getYear();
@@ -385,92 +440,85 @@ public class ParentNoticeDialog extends JDialog {
         if (type == null) {
             type = NoticeDocumentType.SP1_SISWA;
         }
-
-        JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Simpan " + type.getDisplayName() + " PDF");
-        String safeName = student.getFullName().replaceAll("[^a-zA-Z0-9.-]", "_");
-        fileChooser.setSelectedFile(new File(type.getFilePrefix() + safeName + ".pdf"));
-        fileChooser.setFileFilter(new FileNameExtensionFilter("Berkas Dokumen PDF (*.pdf)", "pdf"));
-
-        int userSelection = fileChooser.showSaveDialog(this);
-        if (userSelection != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-
-        File targetFile = fileChooser.getSelectedFile();
-        if (!targetFile.getName().toLowerCase().endsWith(".pdf")) {
-            targetFile = new File(targetFile.getParentFile(), targetFile.getName() + ".pdf");
-        }
+        final NoticeDocumentType selectedType = type;
 
         try {
-            // Ambil rincian pelanggaran siswa
             List<Violation> violations = disciplineService.findViolationsByStudent(student.getId(), 0);
+            String safeName = student.getFullName().replaceAll("[^a-zA-Z0-9.-]", "_");
+            String defaultFileName = selectedType.getFilePrefix() + safeName;
+            String letterNo = tfLetterNumber.getText().trim();
+            String counselor = tfCounselorName.getText().trim();
+            String homeroom = tfHomeroomTeacher.getText().trim();
+            String principal = tfPrincipalName.getText().trim();
 
-            if (type.isStudentWarning()) {
-                // Format deadline pengembalian ke bahasa Indonesia
+            final String formattedDeadline;
+            final String formattedMeetDate;
+            if (selectedType.isStudentWarning()) {
                 String deadlineStr = dpReturnDeadline.getDateString();
-                String formattedDeadline = deadlineStr;
+                String tmpDeadline = deadlineStr;
                 try {
                     LocalDate ld = LocalDate.parse(deadlineStr);
-                    formattedDeadline = ld.format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID")));
-                } catch (Exception ignore) {}
-
-                PdfLetterGenerator.generateStudentWarningLetter(
-                        targetFile,
-                        tfLetterNumber.getText().trim(),
-                        type.getOfficialSubject(),
-                        student.getFullName(),
-                        student.getNis(),
-                        className,
-                        totalPoints,
-                        formattedDeadline,
-                        tfCounselorName.getText().trim(),
-                        tfHomeroomTeacher.getText().trim(),
-                        tfPrincipalName.getText().trim(),
-                        violations
-                );
+                    tmpDeadline = ld.format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID")));
+                } catch (Exception ignore) {
+                }
+                formattedDeadline = tmpDeadline;
+                formattedMeetDate = null;
             } else {
-                // Format tanggal pertemuan ke bahasa Indonesia
                 String meetDateStr = dpMeetingDate.getDateString();
-                String formattedMeetDate = meetDateStr;
+                String tmpMeet = meetDateStr;
                 try {
                     LocalDate ld = LocalDate.parse(meetDateStr);
-                    formattedMeetDate = ld.format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID")));
-                } catch (Exception ignore) {}
-
-                PdfLetterGenerator.generateParentNoticeLetter(
-                        targetFile,
-                        tfLetterNumber.getText().trim(),
-                        type.getOfficialSubject(),
-                        student.getFullName(),
-                        student.getNis(),
-                        className,
-                        totalPoints,
-                        formattedMeetDate,
-                        tfMeetingTime.getText().trim(),
-                        tfMeetingRoom.getText().trim(),
-                        tfCounselorName.getText().trim(),
-                        tfHomeroomTeacher.getText().trim(),
-                        tfPrincipalName.getText().trim(),
-                        violations
-                );
+                    tmpMeet = ld.format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", new Locale("id", "ID")));
+                } catch (Exception ignore) {
+                }
+                formattedMeetDate = tmpMeet;
+                formattedDeadline = null;
             }
 
-            int opt = JOptionPane.showConfirmDialog(
+            id.sch.smktanjungpriok2.kesiswaan.ui.report.PdfPreviewDialog.showPreview(
                     this,
-                    type.getDisplayName() + " PDF berhasil diterbitkan ke:\n" + targetFile.getAbsolutePath() + "\n\nApakah Anda ingin langsung membuka berkas dokumen sekarang?",
-                    "Cetak Dokumen Sukses",
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.INFORMATION_MESSAGE
+                    selectedType.getOfficialSubject() + " - " + student.getFullName(),
+                    defaultFileName,
+                    targetFile -> {
+                        if (selectedType.isStudentWarning()) {
+                            PdfLetterGenerator.generateStudentWarningLetter(
+                                    targetFile,
+                                    letterNo,
+                                    selectedType.getOfficialSubject(),
+                                    student.getFullName(),
+                                    student.getNis(),
+                                    className,
+                                    totalPoints,
+                                    formattedDeadline,
+                                    counselor,
+                                    homeroom,
+                                    principal,
+                                    violations
+                            );
+                        } else {
+                            PdfLetterGenerator.generateParentNoticeLetter(
+                                    targetFile,
+                                    letterNo,
+                                    selectedType.getOfficialSubject(),
+                                    student.getFullName(),
+                                    student.getNis(),
+                                    className,
+                                    totalPoints,
+                                    formattedMeetDate,
+                                    tfMeetingTime.getText().trim(),
+                                    tfMeetingRoom.getText().trim(),
+                                    counselor,
+                                    homeroom,
+                                    principal,
+                                    violations
+                            );
+                        }
+                    },
+                    null,
+                    true
             );
-
-            if (opt == JOptionPane.YES_OPTION && Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().open(targetFile);
-            }
-
-            dispose();
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal mencetak dokumen PDF: " + ex.getMessage(), "Kesalahan Ekspor", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Gagal memuat pratinjau dokumen PDF: " + ex.getMessage(), "Kesalahan Pratinjau", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
